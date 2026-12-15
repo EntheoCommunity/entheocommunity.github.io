@@ -61,3 +61,19 @@ switch a check off to make it pass. Stop a preview server when you are done with
 - Delete nothing. If something should go, say so and let the owner decide.
 - Say in the commit message that an AI helped, and which one. Run `sh scripts/install-hooks.sh` once per clone.
 - Write plainly: short sentences, British spelling, no jargon. The owner should be able to read every line you wrote.
+
+## This home's own rules for words (Entheo Community)
+
+EntheoCommunity is a home on GitHub offered to Entheo Community as a gift by a member, Christopher W (`drasticstatic`),
+and not yet answered. Every helper here keeps to these, above anything else on this page:
+
+1. **The community's own site is its front door:** <https://www.entheo.community/>. Point to it; never copy its pages.
+2. **Only the community's own published words,** quoted exactly, with the page they come from. Nothing in the
+   community's voice, nothing rounded up, nothing inferred. Name people only as the community's own pages name them.
+3. **Nothing about any sacrament, practice or belief beyond the community's own public words, and no claim of any kind
+   about health, law, safety, sourcing or outcomes.** For those, link to the community's own pages, never summarise them.
+4. **Nothing private:** nothing from the community's own documents, gatherings, calls or messages; no email address,
+   phone number or handle in any file.
+5. **The mark** in `brand-assets/logo/` is the community's, used as it is: never redrawn, recoloured or cropped.
+6. **The community decides what stays.** One word from it changes any page, takes the home over, or takes it down.
+   `ready` and `indexable` on the front page change only on its word.
