@@ -1,15 +1,15 @@
 <!-- readme-standard: 2026-11-02 -->
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="entheocommunity.github.io: an arch of thirteen stones in wine lights from both sides inward until its keystone is reached.">
+<img src="assets/banner.svg" width="100%" alt="entheocommunity.github.io: an arch of stones in the community's wine red lights from both sides inward until its keystone is reached; one quiet page that points to entheo.community.">
 
 # entheocommunity.github.io
 
-*A place being kept on the web. It asks for nothing, and the first step is a conversation.*
+*One quiet page that points to [entheo.community](https://www.entheo.community/), the community's own site. Offered as a gift, and not yet answered.*
 
 [![Site](https://img.shields.io/badge/Site-entheocommunity.github.io-853943?style=flat-square)](https://entheocommunity.github.io/)
-![Status](https://img.shields.io/badge/Status-a_place_being_kept-721212?style=flat-square)
-![Set up](https://img.shields.io/badge/Set_up-2026--11--23-a0201c?style=flat-square)
+![Status](https://img.shields.io/badge/Status-offered,_not_yet_answered-721212?style=flat-square)
+![Set up](https://img.shields.io/badge/Set_up-2026--12--15-a0201c?style=flat-square)
 ![For](https://img.shields.io/badge/For-Entheo_Community-64748b?style=flat-square)
 
 <img src="assets/icons/map-pin.svg" width="16" height="16" alt=""> **You are here:** EntheoCommunity › `entheocommunity.github.io` · public · `main` is the working branch
@@ -18,11 +18,11 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [entheocommunity.github.io](https://entheocommunity.github.io/). Today it shows one quiet page that says a place is being kept. Nothing about anyone is written on it.
-2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Entheo Community. Christopher W ([@drasticstatic](https://github.com/drasticstatic)), a friend, set it up as a gift. Nothing here speaks for Entheo Community yet, and Entheo Community decides what stays.
-3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing. The first step is a conversation, and it has not happened yet. This page is the guide for the day someone wants one.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [entheocommunity.github.io](https://entheocommunity.github.io/). Today it shows one quiet page: the community's name and its own mark, its own first sentence quoted word for word from [entheo.community](https://www.entheo.community/), one button to that site, and who set this up. It asks search engines not to list it.
+2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Entheo Community. Christopher W ([@drasticstatic](https://github.com/drasticstatic)), a member of the community, set it up as a gift. It is offered and not yet answered: nothing here speaks for Entheo Community, and the community decides what stays.
+3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing. This page is the guide for the day someone wants to change it.
 
-A website should sound like the person it speaks for, so this one waits. Everything below is how the place works and who holds the keys. None of it needs doing.
+The community's own site is its front door, so this one stays small. Everything below is how the place works and who holds the keys. None of it needs doing.
 
 ## <img src="assets/icons/pencil-line.svg" width="24" height="24" alt=""> Change the words
 
@@ -84,13 +84,14 @@ A helper with the repository on a computer can do the same with `git revert <com
 
 ## <img src="assets/icons/key-round.svg" width="24" height="24" alt=""> Who owns this place
 
-The EntheoCommunity organisation on GitHub, and everything in it, is kept for Entheo Community, and it is Entheo Community's to own. An owner can change anything, add or remove people, and delete all of it.
+The EntheoCommunity organisation on GitHub, and everything in it, is offered to Entheo Community, and it is the community's to own whenever it wants the keys. An owner can change anything, add or remove people, and delete all of it.
 
-Christopher W ([@drasticstatic](https://github.com/drasticstatic)) set it up and is a second owner, with his helpers Alfred (Claude Code) and Littlebird. He is a spare key, so the place never depends on one person. He adds nothing about anyone to this site.
+Christopher W ([@drasticstatic](https://github.com/drasticstatic)) set it up, with his helpers Alfred (Claude Code) and Littlebird. Today he is its only owner. Once the community holds the keys, he stays on as a second owner, a spare key, only if the community wants him to. He adds nothing about anyone to this site.
 
 ## <img src="assets/icons/user-round.svg" width="24" height="24" alt=""> Remove the second owner
 
-The spare key can be taken back at any time, with no reason given and no hard feelings.
+Once the community holds the keys, the spare key can be taken back at any time, with no reason given and no hard
+feelings.
 
 1. Open [the organisation's people](https://github.com/orgs/EntheoCommunity/people).
 2. Find `drasticstatic`, open the menu at the end of his row, and choose **Remove from organisation**.

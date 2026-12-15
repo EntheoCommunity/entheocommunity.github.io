@@ -64,7 +64,15 @@ export interface Site {
   };
   holding: {
     title: string;
+    /** The page's description for search engines and link previews. */
+    description: string;
     lines: string[];
+    /** Optional: the owner's own words, quoted exactly, with the page they come from. */
+    quote?: { text: string; source: string; href: string };
+    /** Optional: the one way onward, to the owner's own site. */
+    door?: { label: string; href: string };
+    /** Optional: the owner's own mark, a file in public/assets/brand/, never redrawn. */
+    mark?: { src: string; alt: string; size: number };
     /** Who set the place up. {name} in the line is filled with a link to `by`. */
     gift: { line: string; by: { name: string; href: string } };
   };
@@ -88,10 +96,10 @@ export interface Site {
 }
 
 export const site: Site = {
-  /* Who the site speaks for, and the organisation that holds it. */
+  /* Who the site is for, as its own site names it, and the organisation that holds it. */
   name: "Entheo Community",
   organisation: "EntheoCommunity",
-  language: "en-GB",
+  language: "en-US",
 
   /* One line under the name. Empty until its owner writes it. */
   tagline: "",
@@ -111,7 +119,11 @@ export const site: Site = {
     // { label: "A place to find me", href: "https://example.org/", note: "Optional: one short line." },
   ],
 
-  /* The colour family. The whole site is drawn from these six values. */
+  /*
+   * The colour family. The whole site is drawn from these six values. They are the community's own, measured on
+   * Dec 15, 2026 from its home page (https://www.entheo.community/) and its mark: the page's wine red, the mark's
+   * oxblood, the brick red of its lettering, the page's mint, a dusty rose and a near-white from the page.
+   */
   tone: {
     primary: "#853943",
     deep: "#721212",
@@ -151,14 +163,21 @@ export const site: Site = {
 
   /* The holding page, shown while ready is false. */
   holding: {
-    title: "A place is being kept here.",
-    lines: [
-      "A website should sound like the person it speaks for, so this one waits for Entheo Community.",
-      "Nothing is asked of anyone, and nothing is expected.",
-    ],
+    title: "Entheo Community",
+    description: "Entheo Community's corner of GitHub. Its own home is entheo.community.",
+    lines: ["Entheo Community's own home is its own site. Everything about the community, in its own words, is there."],
+    /* The community's own first sentence, word for word, from its home page (read Dec 15, 2026). */
+    quote: {
+      text: "Entheo Community is a nationwide fellowship of individuals for whom entheogens and nature immersion are part of a spiritual way of life.",
+      source: "entheo.community",
+      href: "https://www.entheo.community/",
+    },
+    door: { label: "Visit entheo.community", href: "https://www.entheo.community/" },
+    /* The community's own mark, as its own site serves it (brand-assets has the full-size file and where it came from). */
+    mark: { src: "/assets/brand/entheo-community-mark-512.png", alt: "Entheo Community's mark", size: 168 },
     /* Leave {name} as it is: the site puts the link there. */
     gift: {
-      line: "{name}, a friend, set this place up as a gift. Nothing here speaks for Entheo Community yet, and Entheo Community decides what stays.",
+      line: "{name}, a member of Entheo Community, set up this corner of GitHub as a gift. It is offered and not yet answered: nothing here speaks for the community, and the community decides what stays.",
       by: { name: "Christopher W", href: "https://github.com/drasticstatic" },
     },
   },
@@ -171,7 +190,7 @@ export const site: Site = {
   },
 
   /* The one line at the foot of every page once the site is ready. (The holding page says it in its own words.) */
-  footer: "This place was set up as a gift. The person it is for decides what stays.",
+  footer: "This place was set up as a gift. The community it is offered to decides what stays.",
 
   /*
    * The small words on buttons and for screen readers. They rarely need changing.

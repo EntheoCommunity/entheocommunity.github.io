@@ -53,7 +53,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-rule: var(--rule);
   --color-night: var(--night);
-  --font-display: var(--font-display-face), "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font-display-face), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: var(--font-text-face), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
