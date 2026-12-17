@@ -145,7 +145,7 @@ export const site: Site = {
 
   /* The calendar's address, once there is one (a page here such as "/calendar/", or a full https address). While it
      is empty, the navigation shows no Calendar at all. */
-  calendarUrl: "",
+  calendarUrl: "https://entheocommunity.github.io/calendar/",
 
   /*
    * The owner's own wallet address, and the network it is on. The support panel
