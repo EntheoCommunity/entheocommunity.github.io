@@ -26,7 +26,25 @@ const text = Nunito({
    down and kept in this site (public/assets/brand/). */
 const mark = "/assets/brand/entheo-community-mark-192.png";
 
+/* The share card: public/social-card.jpg, 1200 by 630, drawn from the community's own mark, name and colours. */
+const card = {
+  url: "/social-card.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Entheo Community's mark, twelve green petals around a six-pointed star inside a red ring, beside the words 'Entheo Community', 'A home on GitHub, offered as a gift' and 'Its own home: entheo.community', on a pale mint ground.",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://entheocommunity.github.io"),
+  openGraph: {
+    type: "website",
+    siteName: site.organisation,
+    title: site.ready ? site.name : site.holding.title,
+    description: site.ready ? site.tagline || site.name : site.holding.description,
+    url: "/",
+    images: [card],
+  },
+  twitter: { card: "summary_large_image", images: [{ url: card.url, alt: card.alt }] },
   title: site.ready ? { default: site.name, template: `%s | ${site.name}` } : site.organisation,
   description: site.ready ? site.tagline || site.name : site.holding.description,
   /* Search engines: the switch is `indexable` in src/data/site.ts. */
