@@ -31,6 +31,10 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 | To change | Open this file |
 | --- | --- |
 | The name, the line under it, the about paragraphs, what is offered, the contact links, the colours, the footer, the small words on buttons | [`src/data/site.ts`](./src/data/site.ts) |
+| The questions page (`/faq/`): about this site, and Entheo Community in its own public words | [`src/data/faq.ts`](./src/data/faq.ts) |
+| The handbook page (`/handbook/`): the deeper dives, quoted from the community's own handbook | [`src/data/handbook.ts`](./src/data/handbook.ts) |
+| The Ask page (`/ask/`): its words and its standing answers | [`src/data/ask.ts`](./src/data/ask.ts) |
+| The rooms in the navigation, and the Calendar (shown only when `calendarUrl` in `site.ts` is filled in) | [`src/data/nav.ts`](./src/data/nav.ts) |
 | The list of work | [`src/data/work.ts`](./src/data/work.ts) |
 | The list of pictures (the files themselves go in [`public/gallery/`](./public/gallery)) | [`src/data/gallery.ts`](./src/data/gallery.ts) |
 
@@ -111,6 +115,15 @@ Three ways, from the lightest to the most final. Each needs only an owner.
    Or, in one step: **Settings › General**, down to the *Danger Zone*, **Change visibility › Make private**. On GitHub's free plan a private repository has no site, so the site comes down with it, and the files are then seen only by the people in the organisation. To bring the site back later, enable the workflow again (or make the repository public again) and run it from the Actions tab.
 2. **Delete this repository.** **Settings › General**, down to the *Danger Zone*, **Delete this repository**. The site goes with it.
 3. **Delete the whole organisation.** [The organisation's settings](https://github.com/organizations/EntheoCommunity/settings/profile), down to the *Danger zone*, **Delete this organisation**. Every repository in it goes too.
+
+## <img src="assets/icons/eye.svg" width="24" height="24" alt=""> The Ask page and its two modes
+
+Today the Ask page looks its answers up in the browser, among this site's own questions and the handbook's deeper
+dives: a plain text match, not a model, and nothing typed there leaves the page. A fixed guard runs first, so a question
+about an emergency, a dose, getting sacrament, a medical matter or the law always gets the standing answer in
+`src/data/ask.ts`. If `NEXT_PUBLIC_ASK_ENDPOINT` is set to an https address when the site is built, the page sends each
+question there instead (`src/lib/ask.ts` says the shape) and says so above the box; if that service fails, it falls
+back to the lookup and says that too.
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 

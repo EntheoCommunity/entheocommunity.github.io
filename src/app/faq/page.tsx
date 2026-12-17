@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, CalendarDays, Info, Quote, Users, type LucideIcon } from "lucide-react";
 import FaqLegend from "@/components/FaqLegend";
+import WhereYouAre from "@/components/WhereYouAre";
 import { faqData, faqIntro } from "@/data/faq";
 import { site } from "@/data/site";
 
@@ -22,8 +23,10 @@ function day(iso: string) {
 export default function FaqPage() {
   return (
     <div className="frame below-ribbon flex flex-1 flex-col pb-20">
+      <WhereYouAre room={faqIntro.title} />
       <h1 className="text-[clamp(2.4rem,7vw,4.25rem)] leading-[1.05] tracking-[-0.02em]">{faqIntro.title}</h1>
       <p className="prose-serif mt-5 text-ink-soft">{faqIntro.lead}</p>
+      <p className="review-line">{faqIntro.review}</p>
 
       <FaqLegend label={faqIntro.legend} items={faqData.map((c) => ({ id: c.id, title: c.title, accent: c.accent }))} />
 

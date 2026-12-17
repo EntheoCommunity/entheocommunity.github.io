@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 
 /**
@@ -8,7 +9,7 @@ import { site } from "@/data/site";
  * the community it is offered to. It asks for nothing.
  */
 export default function Holding() {
-  const { title, lines, quote, door, questions, mark, gift } = site.holding;
+  const { title, lines, quote, door, ways, mark, gift } = site.holding;
   const [before, after = ""] = gift.line.split("{name}");
 
   return (
@@ -46,10 +47,14 @@ export default function Holding() {
           >
             {door.label}
           </a>
-          {questions ? (
-            <a href={questions.href} className="text-link">
-              {questions.label}
-            </a>
+          {ways && ways.length > 0 ? (
+            <span className="ways" aria-label="This site's rooms">
+              {ways.map((w) => (
+                <Link key={w.href} href={w.href} className="text-link">
+                  {w.label}
+                </Link>
+              ))}
+            </span>
           ) : null}
         </p>
       ) : null}

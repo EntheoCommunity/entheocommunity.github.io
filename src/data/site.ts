@@ -50,6 +50,8 @@ export interface Site {
   tone: Tone;
   indexable: boolean;
   ready: boolean;
+  /** The calendar's address. Empty: the navigation shows no Calendar. */
+  calendarUrl: string;
   supportAddress: string;
   supportNetwork: string;
   supportNote: string;
@@ -71,8 +73,8 @@ export interface Site {
     quote?: { text: string; source: string; href: string };
     /** Optional: the one way onward, to the owner's own site. */
     door?: { label: string; href: string };
-    /** Optional: a quiet link to the questions page. */
-    questions?: { label: string; href: string };
+    /** Optional: quiet links to this site's rooms, under the button. */
+    ways?: { label: string; href: string }[];
     /** Optional: the owner's own mark, a file in public/assets/brand/, never redrawn. */
     mark?: { src: string; alt: string; size: number };
     /** Who set the place up. {name} in the line is filled with a link to `by`. */
@@ -141,6 +143,10 @@ export const site: Site = {
   /* false = every address shows the one quiet holding page. Change to true to show the real sections. */
   ready: false,
 
+  /* The calendar's address, once there is one (a page here such as "/calendar/", or a full https address). While it
+     is empty, the navigation shows no Calendar at all. */
+  calendarUrl: "https://entheocommunity.github.io/calendar/",
+
   /*
    * The owner's own wallet address, and the network it is on. The support panel
    * appears only when both are filled in, so nobody sends to the wrong network.
@@ -175,8 +181,12 @@ export const site: Site = {
       href: "https://www.entheo.community/",
     },
     door: { label: "Visit entheo.community", href: "https://www.entheo.community/" },
-    /* A quiet second link, to the questions page (src/data/faq.ts). */
-    questions: { label: "Questions about this site", href: "/faq/" },
+    /* The quiet ways in, under the button: the rooms of this site. */
+    ways: [
+      { label: "Questions", href: "/faq/" },
+      { label: "The handbook", href: "/handbook/" },
+      { label: "Ask", href: "/ask/" },
+    ],
     /* The community's own mark, as its own site serves it (brand-assets has the full-size file and where it came from). */
     mark: { src: "/assets/brand/entheo-community-mark-512.png", alt: "Entheo Community's mark", size: 168 },
     /* Leave {name} as it is: the site puts the link there. */
