@@ -1022,3 +1022,9 @@ html:has(dialog.lightbox[open]) {
     color: var(--ink-soft);
   }
 }
+@layer components {
+  .ask-count {
+    margin-top: 0.3rem;
+    text-align: right;
+  }
+}

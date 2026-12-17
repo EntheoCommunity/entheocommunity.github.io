@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
 import { askText, standing } from "@/data/ask";
-import { ask, ENDPOINT, readOn, type Found, type Reply, type Turn } from "@/lib/ask";
+import { ask, ENDPOINT, MAX_QUESTION, readOn, type Found, type Reply, type Turn } from "@/lib/ask";
 import { renderMarkdown } from "@/lib/markdown";
 
 interface Message {
@@ -188,6 +188,8 @@ export default function AskBox() {
             id="ask-question"
             ref={field}
             rows={2}
+            maxLength={MAX_QUESTION}
+            aria-describedby="ask-count"
             value={text}
             placeholder={askText.placeholder}
             onChange={(e) => setText(e.target.value)}
@@ -203,6 +205,9 @@ export default function AskBox() {
             <span>{askText.send}</span>
           </button>
         </div>
+        <p id="ask-count" className="ask-src ask-count">
+          {text.length} / {MAX_QUESTION}
+        </p>
         {messages.length > 0 ? (
           <button type="button" className="ask-clear" onClick={() => setMessages([])}>
             {askText.clear}
