@@ -440,3 +440,155 @@ html:has(dialog.lightbox[open]) {
     }
   }
 }
+
+/*
+ * The questions page (/faq/). Two accents, both from the community's own site: its wine (the tone's primary) and the
+ * leaf green of its mark (#548442; as text, the darker #3f6b32, 6.18:1; on a dark ground #a3c592, 9.96:1).
+ */
+:root {
+  --leaf: #548442;
+  --leaf-ink: #3f6b32;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --leaf: #a3c592;
+    --leaf-ink: #a3c592;
+  }
+}
+@layer components {
+  .faq-legend {
+    margin-top: 2rem;
+  }
+  .faq-legend-title {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .faq-legend ol {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+  }
+  .faq-legend a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+  .faq-legend a:hover,
+  .faq-legend a:focus-visible,
+  .faq-legend a[aria-current="true"] {
+    color: var(--ink);
+  }
+  .faq-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    flex: none;
+  }
+  .faq-legend a[data-accent="leaf"] .faq-dot {
+    border-color: var(--leaf);
+  }
+  .faq-legend a[aria-current="true"] .faq-dot {
+    background: var(--accent);
+  }
+  .faq-legend a[data-accent="leaf"][aria-current="true"] .faq-dot {
+    background: var(--leaf);
+  }
+  @media (min-width: 1180px) {
+    .faq-legend {
+      position: fixed;
+      right: max(1.25rem, calc((100vw - 68rem) / 2 - 13rem));
+      top: 40vh;
+      margin: 0;
+      width: 12rem;
+    }
+    .faq-legend ol {
+      flex-direction: column;
+    }
+  }
+  .faq-body {
+    margin-top: 1.5rem;
+    max-width: 44rem;
+  }
+  .faq-category {
+    padding-top: 2.25rem;
+    scroll-margin-top: 1.5rem;
+  }
+  .faq-category-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.2;
+    color: var(--ink);
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .faq-category[data-accent="leaf"] .faq-category-title {
+    border-bottom-color: var(--leaf);
+  }
+  .faq-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    color: var(--accent);
+  }
+  .faq-category[data-accent="leaf"] .faq-icon {
+    color: var(--leaf);
+  }
+  .faq-category-lead {
+    margin-top: 0.6rem;
+    color: var(--ink-soft);
+  }
+  .faq-items {
+    margin-top: 1rem;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq-item summary {
+    cursor: pointer;
+    padding: 0.85rem 0;
+    font-weight: 600;
+    list-style-position: outside;
+  }
+  .faq-item summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .faq-answer {
+    padding: 0 0 1.1rem;
+  }
+  .faq-answer > * + * {
+    margin-top: 0.6rem;
+  }
+  .faq-answer blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .faq-category[data-accent="leaf"] .faq-answer blockquote {
+    border-left-color: var(--leaf);
+  }
+  .faq-source,
+  .faq-more {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .faq-category[data-accent="leaf"] .faq-source .text-link,
+  .faq-category[data-accent="leaf"] .faq-more .text-link {
+    color: var(--leaf-ink);
+  }
+}

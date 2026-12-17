@@ -71,6 +71,8 @@ export interface Site {
     quote?: { text: string; source: string; href: string };
     /** Optional: the one way onward, to the owner's own site. */
     door?: { label: string; href: string };
+    /** Optional: a quiet link to the questions page. */
+    questions?: { label: string; href: string };
     /** Optional: the owner's own mark, a file in public/assets/brand/, never redrawn. */
     mark?: { src: string; alt: string; size: number };
     /** Who set the place up. {name} in the line is filled with a link to `by`. */
@@ -173,6 +175,8 @@ export const site: Site = {
       href: "https://www.entheo.community/",
     },
     door: { label: "Visit entheo.community", href: "https://www.entheo.community/" },
+    /* A quiet second link, to the questions page (src/data/faq.ts). */
+    questions: { label: "Questions about this site", href: "/faq/" },
     /* The community's own mark, as its own site serves it (brand-assets has the full-size file and where it came from). */
     mark: { src: "/assets/brand/entheo-community-mark-512.png", alt: "Entheo Community's mark", size: 168 },
     /* Leave {name} as it is: the site puts the link there. */

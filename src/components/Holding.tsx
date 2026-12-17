@@ -8,7 +8,7 @@ import { site } from "@/data/site";
  * the community it is offered to. It asks for nothing.
  */
 export default function Holding() {
-  const { title, lines, quote, door, mark, gift } = site.holding;
+  const { title, lines, quote, door, questions, mark, gift } = site.holding;
   const [before, after = ""] = gift.line.split("{name}");
 
   return (
@@ -38,7 +38,7 @@ export default function Holding() {
         ))}
       </div>
       {door ? (
-        <p className="mt-8">
+        <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href={door.href}
             rel="noopener noreferrer"
@@ -46,6 +46,11 @@ export default function Holding() {
           >
             {door.label}
           </a>
+          {questions ? (
+            <a href={questions.href} className="text-link">
+              {questions.label}
+            </a>
+          ) : null}
         </p>
       ) : null}
       <p className="mt-10 max-w-[34rem] border-t border-rule pt-5 text-sm leading-relaxed text-ink-soft">
