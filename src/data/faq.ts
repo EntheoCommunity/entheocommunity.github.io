@@ -57,6 +57,7 @@ const SACRAMENT_MINISTERS = { label: "Sacrament Ministers", href: "https://www.e
 export const faqIntro = {
   title: "Questions",
   lead: "About this site first. Then Entheo Community, only in its own public words, each answer with the page it comes from and the day it was read.",
+  review: "Prepared for Entheo Community to review: offered, and not yet answered.",
   legend: "On this page",
   sourceWord: "From",
   readWord: "read",
@@ -118,7 +119,27 @@ export const faqData: FaqCategory[] = [
         id: "tracking",
         question: "Does this site track visitors?",
         answer:
-          "No. No cookies, no analytics, no forms, no sign-in. A visitor's browser asks this site for its own files and nothing else.",
+          "No. No cookies, no analytics, no sign-in. A visitor's browser asks this site for its own files and nothing else.",
+      },
+      {
+        id: "remembers",
+        question: "What does this site remember?",
+        answer:
+          "Nothing. It keeps no record of who visits or what they read. On the Ask page, a conversation lives only in the open browser tab and is gone when the tab closes. Today the Ask page looks its answers up inside the page itself, so nothing typed there leaves it. If it is ever connected to Entheo's own helper service, the Ask page will say so above the box before the first question is sent: then the question's text, and the few turns before it, go to that service, and nothing else does.",
+      },
+      {
+        id: "ask",
+        question: "What is the Ask page?",
+        answer:
+          "A way to look up answers in Entheo Community's own published words: this page's questions and the handbook's deeper dives. It is not a person and not a model. Each answer shows where it comes from and the day it was read, and when nothing close is found it says so and points to the community's own pages.",
+        more: { label: "Ask", href: "/ask/" },
+      },
+      {
+        id: "handbook-page",
+        question: "What is the handbook page?",
+        answer:
+          "Deeper dives into Entheo Community's own Minister of Sacrament Ordination Training Handbook, which the community publishes itself, quoted word for word in the handbook's own sections. Its practical specifics, such as doses and the guidance on authorities, stay in the handbook.",
+        more: { label: "The handbook, in its own words", href: "/handbook/" },
       },
     ],
   },
