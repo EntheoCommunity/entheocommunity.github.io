@@ -11,14 +11,25 @@ const LOG = "/changelog-astro-public";
 export default function SiteFooter() {
   return (
     <footer className="frame site-foot">
-      <nav aria-label="The foot of the page" className="site-foot-links">
-        <a href={`${OWN}/contact`} rel="noopener noreferrer">Contact Us, on entheo.community</a>
-        <a href={`${OWN}/about/privacy-terms`} rel="noopener noreferrer">Privacy Policy &amp; Terms of Service, on entheo.community</a>
-        <a href={`${LOG}/`}>AstroLog</a>
-        <a href={`${LOG}/map/`}>Map</a>
-        <a href="https://github.com/EntheoCommunity" rel="noopener noreferrer">EntheoCommunity on GitHub</a>
-      </nav>
-      {site.ready ? <p className="site-foot-note">{site.footer}</p> : null}
+      <div className="site-foot-inner">
+        <nav aria-label="The foot of the page" className="site-foot-links">
+          <a href={`${OWN}/contact`} rel="noopener noreferrer">
+            Contact Us, on entheo.community
+          </a>
+          <a href={`${OWN}/about/privacy-terms`} rel="noopener noreferrer">
+            Privacy Policy &amp; Terms of Service, on entheo.community
+          </a>
+          <a href={`${LOG}/`}>AstroLog</a>
+          <a href={`${LOG}/map/`}>Map</a>
+          <a
+            href="https://github.com/EntheoCommunity"
+            rel="noopener noreferrer"
+          >
+            EntheoCommunity on GitHub
+          </a>
+        </nav>
+        {site.ready ? <p className="site-foot-note">{site.footer}</p> : null}
+      </div>
     </footer>
   );
 }

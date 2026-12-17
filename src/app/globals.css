@@ -677,7 +677,7 @@ html:has(dialog.lightbox[open]) {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.4rem 0.7rem;
+    padding: 0.4rem 0.5rem;
     border-radius: 0.5rem;
     color: var(--ink-soft);
     text-decoration: none;
@@ -736,7 +736,8 @@ html:has(dialog.lightbox[open]) {
     display: flex;
     padding: 0.6rem 0.75rem;
   }
-  @media (max-width: 47.99rem) {
+  /* Five rooms and the community's own site: the bar needs the frame's full width, so narrower screens get the menu. */
+  @media (max-width: 67.99rem) {
     .rooms-bar {
       display: none;
     }
@@ -747,7 +748,7 @@ html:has(dialog.lightbox[open]) {
       display: none;
     }
   }
-  @media (min-width: 48rem) {
+  @media (min-width: 68rem) {
     .rooms-panel {
       display: none;
     }
@@ -1000,8 +1001,11 @@ html:has(dialog.lightbox[open]) {
     color: var(--ink-soft);
   }
   .site-foot {
+    padding-bottom: 2rem;
+  }
+  .site-foot-inner {
     border-top: 1px solid var(--rule);
-    padding-block: 1.25rem 2rem;
+    padding-top: 1.25rem;
   }
   .site-foot-links {
     display: flex;
