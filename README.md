@@ -1,7 +1,7 @@
 <!-- readme-standard: 2026-11-02 -->
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="entheocommunity.github.io: an arch of stones in the community's wine red lights from both sides inward until its keystone is reached; one quiet page that points to entheo.community.">
+<img src="assets/banner.svg" width="100%" alt="entheocommunity.github.io: an arch of stones in the community's leaf green and wine lights from both sides inward until its keystone is reached; one quiet page that points to entheo.community.">
 
 # entheocommunity.github.io
 
@@ -9,7 +9,7 @@
 
 [![Site](https://img.shields.io/badge/Site-entheocommunity.github.io-853943?style=flat-square)](https://entheocommunity.github.io/)
 ![Status](https://img.shields.io/badge/Status-offered,_not_yet_answered-721212?style=flat-square)
-![Set up](https://img.shields.io/badge/Set_up-2026--12--15-a0201c?style=flat-square)
+![Set up](https://img.shields.io/badge/Set_up-2026--12--15-384820?style=flat-square)
 ![For](https://img.shields.io/badge/For-Entheo_Community-64748b?style=flat-square)
 
 <img src="assets/icons/map-pin.svg" width="16" height="16" alt=""> **You are here:** EntheoCommunity › `entheocommunity.github.io` · public · `main` is the working branch
