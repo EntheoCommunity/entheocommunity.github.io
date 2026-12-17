@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, CalendarDays, Menu, MessageCircleQuestion, MessagesSquare, X, type LucideIcon } from "lucide-react";
+import { BookOpen, CalendarDays, Leaf, Menu, MessageCircleQuestion, MessagesSquare, X, type LucideIcon } from "lucide-react";
 import type { Room, RoomIcon } from "@/data/nav";
 
 const icons: Record<RoomIcon, LucideIcon> = {
@@ -11,6 +11,7 @@ const icons: Record<RoomIcon, LucideIcon> = {
   handbook: BookOpen,
   ask: MessagesSquare,
   calendar: CalendarDays,
+  own: Leaf,
 };
 
 interface Props {

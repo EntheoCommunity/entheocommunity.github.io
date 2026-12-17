@@ -75,6 +75,8 @@ export interface Site {
     door?: { label: string; href: string };
     /** Optional: quiet links to this site's rooms, under the button. */
     ways?: { label: string; href: string }[];
+    /** Optional: the owner's own opening picture and greeting, exactly as the owner's own home page shows them. */
+    welcome?: { src: string; alt: string; width: number; height: number; words: string; note: string };
     /** Optional: the owner's own mark, a file in public/assets/brand/, never redrawn. */
     mark?: { src: string; alt: string; size: number };
     /** Who set the place up. {name} in the line is filled with a link to `by`. */
@@ -174,6 +176,16 @@ export const site: Site = {
     title: "Entheo Community",
     description: "Entheo Community's corner of GitHub. Its own home is entheo.community.",
     lines: ["Entheo Community's own home is its own site. Everything about the community, in its own words, is there."],
+    /* The opening of the community's own home page: its painted header and its greeting, "Welcome home." (read Dec 17,
+       2026; the picture is the community's own, as its page serves it: PROVENANCE.md). */
+    welcome: {
+      src: "/assets/brand/entheo-community-welcome-painting.jpg",
+      alt: "The painting at the top of Entheo Community's own home page: a circle of people dancing hand in hand on a meadow, a lake and mountains beyond, in morning light.",
+      width: 1600,
+      height: 575,
+      words: "Welcome home.",
+      note: "The picture and its greeting are from the community's own home page.",
+    },
     /* The community's own first sentence, word for word, from its home page (read Dec 15, 2026). */
     quote: {
       text: "Entheo Community is a nationwide fellowship of individuals for whom entheogens and nature immersion are part of a spiritual way of life.",
