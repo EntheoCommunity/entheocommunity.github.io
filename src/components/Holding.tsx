@@ -9,11 +9,21 @@ import { site } from "@/data/site";
  * the community it is offered to. It asks for nothing.
  */
 export default function Holding() {
-  const { title, lines, quote, door, ways, mark, gift } = site.holding;
+  const { title, lines, quote, door, ways, mark, gift, welcome } = site.holding;
   const [before, after = ""] = gift.line.split("{name}");
 
   return (
     <div className="frame below-ribbon flex flex-1 flex-col pb-20">
+      {welcome ? (
+        <figure className="welcome-band">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a static export: no image server */}
+          <img src={welcome.src} alt={welcome.alt} width={welcome.width} height={welcome.height} />
+          <p className="welcome-words" lang="en">
+            {welcome.words}
+          </p>
+          <figcaption>{welcome.note}</figcaption>
+        </figure>
+      ) : null}
       {mark ? (
         // A plain picture: the site is a static export, so there is no image server to resize it.
         // eslint-disable-next-line @next/next/no-img-element

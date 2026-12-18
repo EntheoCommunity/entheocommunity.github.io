@@ -19,6 +19,8 @@ export const ENDPOINT: string = (() => {
   return /^https:\/\//.test(v) ? v : "";
 })();
 export const TENANT = "entheo";
+/** The longest question the page sends or looks up, in characters (the helper service takes no more). */
+export const MAX_QUESTION = 1000;
 
 export interface Source {
   title: string;
@@ -203,7 +205,8 @@ export async function askEngine(question: string, history: Turn[]): Promise<Repl
 }
 
 /** One question in, one reply out: the guard first, then the engine (if set), else the lookup. */
-export async function ask(question: string, history: Turn[]): Promise<Reply> {
+export async function ask(raw: string, history: Turn[]): Promise<Reply> {
+  const question = raw.slice(0, MAX_QUESTION);
   const standing = guard(question);
   if (standing) return { kind: "standing", reason: standing };
   if (ENDPOINT) {
