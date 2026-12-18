@@ -6,7 +6,9 @@ import { site } from "@/data/site";
  * community's own pages go to those pages; nothing is copied here.
  */
 const OWN = "https://www.entheo.community";
-const LOG = "/changelog-astro-public";
+// The AstroLog is a sister site at the same host, not a folder of this one: a full address, like the calendar's, so the
+// link check treats it as a link to another site (a path from the root made every deploy fail on Dec 18, 2026).
+const LOG = "https://entheocommunity.github.io/changelog-astro-public";
 
 export default function SiteFooter() {
   return (
