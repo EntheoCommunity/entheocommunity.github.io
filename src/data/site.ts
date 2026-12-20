@@ -197,13 +197,13 @@ export const site: Site = {
     ways: [
       { label: "Questions", href: "/faq/" },
       { label: "The handbook", href: "/handbook/" },
-      { label: "Ask", href: "/ask/" },
+      { label: "Ask L.E.X.I.", href: "/ask/" },
     ],
     /* The community's own mark, as its own site serves it (brand-assets has the full-size file and where it came from). */
     mark: { src: "/assets/brand/entheo-community-mark-512.png", alt: "Entheo Community's mark", size: 168 },
     /* Leave {name} as it is: the site puts the link there. */
     gift: {
-      line: "{name}, a member of Entheo Community, set up this corner of GitHub as a gift. It is offered and not yet answered: nothing here speaks for the community, and the community decides what stays.",
+      line: "{name}, a member of Entheo Community, set up this corner of GitHub and looks after it. Nothing here speaks for the community, and the community decides what stays.",
       by: { name: "Christopher W", href: "https://github.com/drasticstatic" },
     },
   },
@@ -216,7 +216,7 @@ export const site: Site = {
   },
 
   /* The one line at the foot of every page once the site is ready. (The holding page says it in its own words.) */
-  footer: "This place was set up as a gift. The community it is offered to decides what stays.",
+  footer: "This place was set up by a member of Entheo Community. Nothing here speaks for the community, and the community decides what stays.",
 
   /*
    * The small words on buttons and for screen readers. They rarely need changing.

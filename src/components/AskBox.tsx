@@ -149,7 +149,7 @@ export default function AskBox() {
 
   return (
     <div className="ask">
-      <p className="ask-what">{askText.whatItIs}</p>
+      <p className="ask-what">{ENDPOINT ? askText.whatItIsEngine : askText.whatItIs}</p>
       <p className="ask-privacy" role="note">
         {ENDPOINT ? askText.privacyEngine : askText.privacyLocal}
       </p>

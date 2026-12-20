@@ -33,7 +33,7 @@ export function rooms(): Room[] {
   }
   list.push(
     { href: "/handbook/", label: "The handbook", icon: "handbook" },
-    { href: "/ask/", label: "Ask", icon: "ask" },
+    { href: "/ask/", label: "Ask L.E.X.I.", icon: "ask" },
     { href: "https://www.entheo.community/", label: "entheo.community", icon: "own", external: true },
   );
   return list;

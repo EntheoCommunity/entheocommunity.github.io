@@ -57,7 +57,7 @@ const SACRAMENT_MINISTERS = { label: "Sacrament Ministers", href: "https://www.e
 export const faqIntro = {
   title: "Questions",
   lead: "About this site first. Then Entheo Community, only in its own public words, each answer with the page it comes from and the day it was read.",
-  review: "Prepared for Entheo Community to review: offered, and not yet answered.",
+  review: "Set up by a member of the community: nothing here speaks for Entheo Community, and the community decides what stays.",
   legend: "On this page",
   sourceWord: "From",
   readWord: "read",
@@ -77,7 +77,7 @@ export const faqData: FaqCategory[] = [
         id: "what-is-this",
         question: "What is this site?",
         answer:
-          "A quiet corner of GitHub for Entheo Community: its name, its own mark, its own first sentence, and the way to its own site. It is a gift, offered by a member of the community, and not yet answered.",
+          "A quiet corner of GitHub for Entheo Community: its name, its own mark, its own first sentence, and the way to its own site. It was set up by a member of the community, Christopher W (drasticstatic on GitHub), who looks after it.",
       },
       {
         id: "speaks-for",
@@ -125,14 +125,14 @@ export const faqData: FaqCategory[] = [
         id: "remembers",
         question: "What does this site remember?",
         answer:
-          "Nothing. It keeps no record of who visits or what they read. On the Ask page, a conversation lives only in the open browser tab and is gone when the tab closes. Today the Ask page looks its answers up inside the page itself, so nothing typed there leaves it. If it is ever connected to Entheo's own helper service, the Ask page will say so above the box before the first question is sent: then the question's text, and the few turns before it, go to that service, and nothing else does.",
+          "Nothing. It keeps no record of who visits or what they read. On the Ask page, a conversation lives only in the open browser tab and is gone when the tab closes. When the Ask page is connected to the community's helper service, L.E.X.I., it says so above the box before the first question is sent: then the question's text, and the few turns before it, go to that service, and nothing else does. When it is not, the page looks its answers up inside itself, and nothing typed there leaves it.",
       },
       {
         id: "ask",
         question: "What is the Ask page?",
         answer:
-          "A way to look up answers in Entheo Community's own published words: this page's questions and the handbook's deeper dives. It is not a person and not a model. Each answer shows where it comes from and the day it was read, and when nothing close is found it says so and points to the community's own pages.",
-        more: { label: "Ask", href: "/ask/" },
+          "A way to look up answers in Entheo Community's own published words, with L.E.X.I., the community's helper (a working name, the community's to change). When the page is connected to L.E.X.I.'s helper service, a language model writes each answer from the community's public pages and handbook alone; otherwise the page looks the answer up itself, among this site's questions and the handbook's deeper dives. Either way it is not a person, each answer shows where it comes from, and when nothing close is found it says so and points to the community's own pages.",
+        more: { label: "Ask L.E.X.I.", href: "/ask/" },
       },
       {
         id: "handbook-page",
