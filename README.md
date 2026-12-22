@@ -116,16 +116,26 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 2. **Delete this repository.** **Settings › General**, down to the *Danger Zone*, **Delete this repository**. The site goes with it.
 3. **Delete the whole organisation.** [The organisation's settings](https://github.com/organizations/EntheoCommunity/settings/profile), down to the *Danger zone*, **Delete this organisation**. Every repository in it goes too.
 
-## <img src="assets/icons/eye.svg" width="24" height="24" alt=""> The Ask page and its two modes
+## <img src="assets/icons/eye.svg" width="24" height="24" alt=""> The Ask page: one box that searches and asks
 
-The Ask page is where L.E.X.I., the community's helper, answers (L.E.X.I. is a working name, and the community's to
-change; its service is the `ask-desk` repository). A fixed guard runs first, so a question about an emergency, a dose,
-getting sacrament, a medical matter or the law always gets the standing answer in `src/data/ask.ts`. When
-`NEXT_PUBLIC_ASK_ENDPOINT` is set to an https address for the build (it is, since Dec 19, 2026), the page sends each
-other question there (`src/lib/ask.ts` says the shape) and says so above the box; if that service fails, it falls back
-to looking the answer up in the browser, among this site's own questions and the handbook's deeper dives, and says that
-too. Without the setting, that lookup is all it does: a plain text match, not a model, and nothing typed there leaves
-the page.
+**Search, always.** As a visitor types, the page searches this site in the visitor's own browser. The build writes the
+index (`scripts/build-search.mjs`, with [Pagefind](https://pagefind.app)) into `out/pagefind/`: one record for each
+question, each of the handbook's deeper dives, each section note and each page (`src/lib/records.ts`). A result opens
+the very answer. The index covers this site only. The community's own site and the calendar are linked, not indexed.
+
+**Ask, when the helper is there.** L.E.X.I. is the helper (a working name, and the community's to change; its service is
+the `ask-desk` repository). A question takes these steps, in order:
+
+1. A fixed guard (`src/lib/guard.ts`) runs in the page. A crisis, a dose, getting sacrament, a medical matter or the
+   law gets the standing answer in `src/data/ask.ts`, and a crisis gets it while the person is still typing.
+2. "What is Entheo Community?" gets one fixed answer at once, in the community's own words.
+3. When `NEXT_PUBLIC_ASK_ENDPOINT` is set to an https address for the build (it is, since Dec 19, 2026), any other
+   question goes there, with up to three earlier questions from the same tab.
+4. When the service cannot answer (its limit, a time-out, no connection), the page says so in one line, and the search
+   results stay.
+
+Without the setting, the page is a search and nothing typed there leaves it. A link such as `/ask/?q=assembly` fills
+the box and searches. It never asks by itself.
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
@@ -136,12 +146,13 @@ the page.
 
 ## <img src="assets/icons/layers.svg" width="24" height="24" alt=""> How it is built
 
-For a helper, or for the curious. Next.js 16, React 19, Tailwind 4 and TypeScript, written out as plain files and served by GitHub Pages.
+For a helper, or for the curious. Next.js 16, React 19, Tailwind 4, TypeScript and Pagefind, written out as plain files and served by GitHub Pages.
 
 ```sh
 npm ci                              # install, exactly as package-lock.json says
 npm run lint
-npm run build                       # writes the site to out/
+npm test                            # the Ask page's logic, with no browser and no network
+npm run build                       # writes the site to out/, and the search index to out/pagefind/
 python3 -I scripts/check-links.py   # every link and file in out/ resolves; nothing loads from, redirects to or posts to elsewhere
 ```
 
@@ -151,6 +162,8 @@ python3 -I scripts/check-links.py   # every link and file in out/ resolves; noth
 | [`src/app/`](./src/app) | The pages: `/`, `/about/`, `/work/`, `/contact/` and the page for a wrong address |
 | [`src/components/`](./src/components) | The holding page, the sections, the picture grid and viewer, the support panel |
 | [`src/app/globals.css`](./src/app/globals.css) | The look. Every colour is mixed from the six values in `site.ts`, for light and dark |
+| [`scripts/build-search.mjs`](./scripts/build-search.mjs) | The search index, written after the build. It stops the build if a result would lead nowhere |
+| [`tests/`](./tests) | The tests of the Ask page's logic |
 | [`scripts/check-links.py`](./scripts/check-links.py) | The link check, in plain Python |
 | [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) | Builds and publishes on every change to `main` |
 | [`AGENTS.md`](./AGENTS.md) | How any AI helper behaves here |
