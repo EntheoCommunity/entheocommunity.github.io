@@ -1,12 +1,8 @@
 "use client";
 /* The replay page's section and its buttons. Written by my-template's scripts/make-replay.py; run it again rather than
    editing. A picture inside an <img> restarts its motion only as a new picture, so a button makes a fresh copy (a
-   blob: address) of the picture written into scenes.ts. Nothing is fetched. With reduced motion a button says why it
-   does not play. Without script the buttons never appear.
-
-   One change by hand, to make again after a new run: the script writes a <picture> whose dark <source> holds a data:
-   address, and this site's link check (scripts/check-links.py) reads the comma in that address as the end of it. Here
-   the light and the dark picture are two plain <img>, and globals.css shows the one that fits the device. */
+   blob: address) of the picture, from this site's own file (scenes.ts has its address). Nothing is fetched from
+   elsewhere. With reduced motion a button says why it does not play. Without script the buttons never appear. */
 import { useState, useSyncExternalStore } from "react";
 import { replay, type Lang } from "./scenes";
 
@@ -20,8 +16,10 @@ function watch(changed: () => void) {
 }
 const never = () => () => {};
 
-function fresh(uri: string) {
-  return URL.createObjectURL(new Blob([decodeURIComponent(uri.slice(uri.indexOf(",") + 1))], { type: "image/svg+xml" }));
+async function fresh(file: string) {
+  const res = await fetch(file);
+  if (!res.ok) throw new Error(`${file}: ${res.status}`);
+  return URL.createObjectURL(new Blob([await res.text()], { type: "image/svg+xml" }));
 }
 
 export default function Replay({ lang }: { lang: Lang }) {
@@ -32,12 +30,17 @@ export default function Replay({ lang }: { lang: Lang }) {
   const ready = useSyncExternalStore(never, () => true, () => false);
   const [made, setMade] = useState<Made[]>(() => replay.scenes.map(() => null));
   const [said, setSaid] = useState<string[]>(() => replay.scenes.map(() => ""));
-  function play(i: number) {
+  async function play(i: number) {
     const say = (t: string) => setSaid((all) => all.map((x, k) => (k === i ? t : x)));
     if (calm) return say(w.saidCalm);
     const sc = replay.scenes[i];
     const old = made[i];
-    setMade((all) => all.map((x, k) => (k === i ? { light: fresh(sc.light), dark: sc.dark ? fresh(sc.dark) : null } : x)));
+    try {
+      const [light, dark] = await Promise.all([fresh(sc.light), sc.dark ? fresh(sc.dark) : null]);
+      setMade((all) => all.map((x, k) => (k === i ? { light, dark } : x)));
+    } catch {
+      return say(w.saidLost);
+    }
     say(w.saidPlay);
     if (old) window.setTimeout(() => [old.light, old.dark].forEach((u) => u && URL.revokeObjectURL(u)), 2000);
   }
@@ -51,19 +54,17 @@ export default function Replay({ lang }: { lang: Lang }) {
         const m = made[i];
         return (
           <figure className="replay-scene" key={sc.name.en + i}>
-            <div key={m ? m.light : "first"} data-both={sc.dark ? true : undefined}>
-              {[m?.light ?? sc.light, m?.dark ?? sc.dark].map((src, k) =>
-                // eslint-disable-next-line @next/next/no-img-element -- the picture is written into the page
-                src ? <img key={k} src={src} alt={sc.alt} lang={sc.altLang === lang ? undefined : sc.altLang} width={sc.width} height={sc.height} decoding="async" /> : null,
-              )}
-            </div>
+            <picture key={m ? m.light : "first"}>
+              {sc.dark ? <source media="(prefers-color-scheme: dark)" srcSet={m?.dark ?? sc.dark} /> : null}
+              <img src={m?.light ?? sc.light} alt={sc.alt} lang={sc.altLang === lang ? undefined : sc.altLang} width={sc.width} height={sc.height} decoding="async" />
+            </picture>
             <figcaption>
               <span className="replay-words">
                 <span className="replay-name" id={`scene-${i}-name`}>{sc.name[lang]}</span>
                 <span className="replay-alt">{sc.where[lang]} · {sc.how[lang]}</span>
               </span>
               {ready ? (
-                <button type="button" className="replay-btn" data-again aria-describedby={`scene-${i}-name`} onClick={() => play(i)}>
+                <button type="button" className="replay-btn" data-again aria-describedby={`scene-${i}-name`} onClick={() => void play(i)}>
                   {w.button}
                 </button>
               ) : null}

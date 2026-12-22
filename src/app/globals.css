@@ -866,15 +866,3 @@ html:has(dialog.lightbox[open]) {
   max-width: none;
   padding: 0 0 3rem;
 }
-/* A picture with a light and a dark version: only the one for the device's scheme is shown, or read out. */
-.replay-room [data-both] > img:last-child {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  .replay-room [data-both] > img:first-child {
-    display: none;
-  }
-  .replay-room [data-both] > img:last-child {
-    display: block;
-  }
-}
