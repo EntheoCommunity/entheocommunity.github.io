@@ -1,5 +1,6 @@
 /*
- * The words of the Ask page (/ask/). "Ask" is a working label: the helper's name is Entheo Community's to give.
+ * The words of the Ask page (/ask/). The room is Ask; the helper it calls is L.E.X.I., a working name (Dec 19, 2026)
+ * that is Entheo Community's to change.
  *
  * The standing answers are what the page says, every time, to a question about an emergency, a dose, getting
  * sacrament, a medical matter or the law. They give no advice of their own: they name what the community's handbook
@@ -8,11 +9,15 @@
 import type { StandingReason } from "@/lib/ask";
 
 export const askText = {
-  title: "Ask",
+  title: "Ask L.E.X.I.",
   lead: "Ask a question, and see what Entheo Community's own published words say about it.",
-  review: "Prepared for Entheo Community to review: offered, and not yet answered. Its name is the community's to give.",
+  review: "Set up by a member of the community: nothing here speaks for Entheo Community. L.E.X.I. is a working name, and the community's to change.",
+  /* Shown when the page answers by itself (no helper service is set for the build). */
   whatItIs:
-    "This page looks answers up in Entheo Community's own published words: the questions on this site and the handbook's deeper dives. It is not a person and not yet a model. Each answer shows where it comes from and the day it was read.",
+    "This page looks answers up in Entheo Community's own published words: the questions on this site and the handbook's deeper dives. It is not a person and not a model. Each answer shows where it comes from and the day it was read.",
+  /* Shown when the page sends questions to the helper service (NEXT_PUBLIC_ASK_ENDPOINT). */
+  whatItIsEngine:
+    "L.E.X.I. looks answers up in Entheo Community's own published words: its public pages and its Minister of Sacrament Ordination Training Handbook. A language model writes each answer from those words alone and names the pages it used; when nothing in them answers, it says so. It is not a person, and it does not speak for Entheo Community.",
   privacyLocal: "Nothing you type leaves this page. The conversation lives only in this tab and is gone when you close it.",
   privacyEngine:
     "Your question's text, and the few turns before it, go to Entheo Community's helper service to be answered. Nothing else does. The conversation lives only in this tab.",
@@ -21,7 +26,7 @@ export const askText = {
   send: "Ask",
   clear: "Start again",
   you: "You",
-  helper: "Ask",
+  helper: "L.E.X.I.",
   foundIntro: "Here is what Entheo Community's published words say:",
   readAnswer: "Read the whole answer here",
   sourceWord: "From",

@@ -31,7 +31,7 @@ const card = {
   url: "/social-card.jpg",
   width: 1200,
   height: 630,
-  alt: "Entheo Community's mark, twelve green petals around a six-pointed star inside a red ring, beside the words 'Entheo Community', 'A home on GitHub, offered as a gift' and 'Its own home: entheo.community', on a pale mint ground.",
+  alt: "Entheo Community's mark, twelve green petals around a six-pointed star inside a red ring, beside the words 'Entheo Community', 'A home on GitHub' and 'Its own home: entheo.community', on a pale mint ground.",
 };
 
 export const metadata: Metadata = {

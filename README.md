@@ -5,10 +5,10 @@
 
 # entheocommunity.github.io
 
-*One quiet page that points to [entheo.community](https://www.entheo.community/), the community's own site. Offered as a gift, and not yet answered.*
+*One quiet page that points to [entheo.community](https://www.entheo.community/), the community's own site. Set up by a member, and looked after by Christopher W (drasticstatic on GitHub).*
 
 [![Site](https://img.shields.io/badge/Site-entheocommunity.github.io-853943?style=flat-square)](https://entheocommunity.github.io/)
-![Status](https://img.shields.io/badge/Status-offered,_not_yet_answered-721212?style=flat-square)
+![Looked after](https://img.shields.io/badge/Looked_after_by-a_member-721212?style=flat-square)
 ![Set up](https://img.shields.io/badge/Set_up-2026--12--15-384820?style=flat-square)
 ![For](https://img.shields.io/badge/For-Entheo_Community-64748b?style=flat-square)
 
@@ -19,7 +19,7 @@
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
 1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [entheocommunity.github.io](https://entheocommunity.github.io/). Today it shows one quiet page: the community's name and its own mark, its own first sentence quoted word for word from [entheo.community](https://www.entheo.community/), one button to that site, and who set this up. It asks search engines not to list it.
-2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Entheo Community. Christopher W ([@drasticstatic](https://github.com/drasticstatic)), a member of the community, set it up as a gift. It is offered and not yet answered: nothing here speaks for Entheo Community, and the community decides what stays.
+2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Entheo Community. Christopher W ([@drasticstatic](https://github.com/drasticstatic)), a member of the community, set it up and looks after it. Nothing here speaks for Entheo Community, and the community decides what stays.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing. This page is the guide for the day someone wants to change it.
 
 The community's own site is its front door, so this one stays small. Everything below is how the place works and who holds the keys. None of it needs doing.
@@ -88,7 +88,7 @@ A helper with the repository on a computer can do the same with `git revert <com
 
 ## <img src="assets/icons/key-round.svg" width="24" height="24" alt=""> Who owns this place
 
-The EntheoCommunity organisation on GitHub, and everything in it, is offered to Entheo Community, and it is the community's to own whenever it wants the keys. An owner can change anything, add or remove people, and delete all of it.
+The EntheoCommunity organisation on GitHub, and everything in it, is Entheo Community's to own whenever it wants the keys. An owner can change anything, add or remove people, and delete all of it.
 
 Christopher W ([@drasticstatic](https://github.com/drasticstatic)) set it up, with his helpers Alfred (Claude Code) and Littlebird. Today he is its only owner. Once the community holds the keys, he stays on as a second owner, a spare key, only if the community wants him to. He adds nothing about anyone to this site.
 
@@ -118,12 +118,14 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 
 ## <img src="assets/icons/eye.svg" width="24" height="24" alt=""> The Ask page and its two modes
 
-Today the Ask page looks its answers up in the browser, among this site's own questions and the handbook's deeper
-dives: a plain text match, not a model, and nothing typed there leaves the page. A fixed guard runs first, so a question
-about an emergency, a dose, getting sacrament, a medical matter or the law always gets the standing answer in
-`src/data/ask.ts`. If `NEXT_PUBLIC_ASK_ENDPOINT` is set to an https address when the site is built, the page sends each
-question there instead (`src/lib/ask.ts` says the shape) and says so above the box; if that service fails, it falls
-back to the lookup and says that too.
+The Ask page is where L.E.X.I., the community's helper, answers (L.E.X.I. is a working name, and the community's to
+change; its service is the `ask-desk` repository). A fixed guard runs first, so a question about an emergency, a dose,
+getting sacrament, a medical matter or the law always gets the standing answer in `src/data/ask.ts`. When
+`NEXT_PUBLIC_ASK_ENDPOINT` is set to an https address for the build (it is, since Dec 19, 2026), the page sends each
+other question there (`src/lib/ask.ts` says the shape) and says so above the box; if that service fails, it falls back
+to looking the answer up in the browser, among this site's own questions and the handbook's deeper dives, and says that
+too. Without the setting, that lookup is all it does: a plain text match, not a model, and nothing typed there leaves
+the page.
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
@@ -159,4 +161,4 @@ The picture viewer works from the keyboard: Escape closes it, the left and right
 
 Noticed something? Open an [issue](../../issues) or a pull request against `main`. Christopher reads them, the owner decides, and a person with the role merges with a merge commit, never a squash. Not on GitHub? Tell Christopher in your own words. Commit subjects start with one gitmoji ([GITMOJI.md](https://github.com/drasticstatic/my-template/blob/main/GITMOJI.md)); run `sh scripts/install-hooks.sh` once per clone.
 
-<sub>The front door follows the living [README standard](https://github.com/drasticstatic/my-template/blob/main/README-STANDARD.md). No licence has been chosen for this repository: that is its owner's to decide. Icons: Lucide (ISC). Kept ready by the drasticstatic lab, as a gift.</sub>
+<sub>The front door follows the living [README standard](https://github.com/drasticstatic/my-template/blob/main/README-STANDARD.md). No licence has been chosen for this repository: that is its owner's to decide. Icons: Lucide (ISC). Kept ready by the drasticstatic lab.</sub>
