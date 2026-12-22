@@ -34,6 +34,7 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 | The questions page (`/faq/`): about this site, and Entheo Community in its own public words | [`src/data/faq.ts`](./src/data/faq.ts) |
 | The handbook page (`/handbook/`): the deeper dives, quoted from the community's own handbook | [`src/data/handbook.ts`](./src/data/handbook.ts) |
 | The Ask page (`/ask/`): its words and its standing answers | [`src/data/ask.ts`](./src/data/ask.ts) |
+| The *Play it again* page (`/replay/`): the moving pictures of the organisation's GitHub page, each with a button. Written by `my-template`'s `scripts/make-replay.py`; run it again when a banner changes | `src/app/replay/` |
 | The rooms in the navigation, and the Calendar (shown only when `calendarUrl` in `site.ts` is filled in) | [`src/data/nav.ts`](./src/data/nav.ts) |
 | The list of work | [`src/data/work.ts`](./src/data/work.ts) |
 | The list of pictures (the files themselves go in [`public/gallery/`](./public/gallery)) | [`src/data/gallery.ts`](./src/data/gallery.ts) |

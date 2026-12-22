@@ -17,8 +17,9 @@ export const askText = {
     ? "Type to search this site. Press Ask, and L.E.X.I. answers from Entheo Community's own published words."
     : "Type to search this site: its questions, and Entheo Community's handbook in its own words.",
   description: "Search this site as you type, or ask a question answered from Entheo Community's own published words, with sources.",
-  /* What the search says about this page and about the calendar. */
+  /* What the search says about this page, the replay page and the calendar. */
   record: "Search this site as you type, or ask L.E.X.I., a helper that answers from Entheo Community's own published words and names its sources.",
+  replayRecord: "The moving pictures from this home's GitHub page, the banner and the constellation, each with a button that plays it from the start.",
   calendarRecord: "The community's gatherings and events, as a list or by month, in your own time zone, with a search of its own.",
 
   label: "Search this site, or ask a question",

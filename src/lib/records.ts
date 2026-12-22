@@ -65,10 +65,11 @@ function build(): SearchRecord[] {
     ["questions", "/faq/", faqIntro.title, faqIntro.lead],
     ["handbook", "/handbook/", handbookIntro.title, handbookIntro.lead],
     ["ask", "/ask/", askText.title, askText.record],
+    ["home", "/replay/", "Play it again", askText.replayRecord],
   ];
   if (site.calendarUrl) rooms.push(["calendar", site.calendarUrl, "The calendar", askText.calendarRecord]);
   for (const [room, url, title, text] of rooms)
-    out.push({ id: `room-${room}`, url, room, title, text, also: "", quoted: false, from: "A page of this home" });
+    out.push({ id: `page-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`, url, room, title, text, also: "", quoted: false, from: "A page of this home" });
   return out;
 }
 

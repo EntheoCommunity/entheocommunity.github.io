@@ -23,6 +23,7 @@ export default function SiteFooter() {
           </a>
           <a href={`${LOG}/`}>AstroLog</a>
           <a href={`${LOG}/map/`}>Map</a>
+          <a href="/replay/">Play it again</a>
           <a
             href="https://github.com/EntheoCommunity"
             rel="noopener noreferrer"
