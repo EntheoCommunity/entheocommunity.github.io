@@ -1,0 +1,462 @@
+/*
+ * The Ask page: one box, and under it what it finds. Every colour is one of the site's own (globals.css). Two rules
+ * carry meaning: wine down the side of the community's own words, leaf down the side of this site's.
+ */
+@layer components {
+  /* The title stands beside the ribbon, not under it, so the box is near the top of the screen. */
+  .ask-page {
+    padding-top: 1.75rem;
+  }
+  @media (min-width: 48rem) {
+    .ask-head {
+      padding-left: calc(var(--ribbon-w) + 1.25rem);
+    }
+  }
+  .ask-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+  .ask-head img {
+    width: clamp(4.5rem, 13vw, 8rem);
+    height: auto;
+    flex: none;
+  }
+  .ask-head h1 {
+    font-size: clamp(2.4rem, 7.4vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+  .ask-head p {
+    margin-top: 0.75rem;
+    max-width: 34em;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* ------------------------------------------------ the box */
+  .ask {
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .ask-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border: 2px solid var(--accent);
+    border-radius: 1.1rem;
+    background: var(--surface);
+  }
+  .ask-field:focus-within {
+    outline: 3px solid color-mix(in oklab, var(--accent) 45%, transparent);
+    outline-offset: 2px;
+  }
+  .ask-glass {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    color: var(--leaf);
+  }
+  .ask-field input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 0.35rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    text-overflow: ellipsis;
+  }
+  .ask-field input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+  .ask button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .ask button.ask-send {
+    align-self: stretch;
+    min-width: 5.5rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: var(--accent);
+    color: var(--ground);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .ask button.ask-send:disabled {
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: default;
+  }
+  .ask button.ask-clear {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  .ask-clear:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .ask-small {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .ask-under {
+    margin-top: 0.7rem;
+    padding-left: 0.2rem;
+  }
+  .ask-keys {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+    .ask-keys {
+      display: block;
+    }
+  }
+
+  /* ------------------------------------------------ headings inside the box's own page */
+  .ask h2,
+  .ask-facts h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* ------------------------------------------------ the chips, and the small buttons */
+  .ask-examples {
+    margin-top: 2rem;
+  }
+  .ask-examples ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ask-examples button,
+  .ask-actions button {
+    min-height: 2.75rem;
+    padding: 0.4rem 1.05rem;
+    border: 1px solid color-mix(in oklab, var(--leaf) 60%, var(--ground));
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+  }
+  .ask-examples button:hover,
+  .ask-actions button:hover {
+    background: var(--wash);
+    border-color: var(--leaf);
+  }
+  .ask-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  .ask-actions button {
+    border-radius: 0.6rem;
+    font-size: 0.9375rem;
+  }
+
+  /* ------------------------------------------------ an entry: a search result, or an answer's source */
+  .entry {
+    display: block;
+    padding: 0.9rem 1rem 0.9rem 1.15rem;
+    border-left: 3px solid var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .entry[data-accent="leaf"] {
+    border-left-color: var(--leaf);
+  }
+  .entry > span {
+    display: block;
+  }
+  .entry .entry-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .entry-number,
+  .cite {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-width: 1.5em;
+    height: 1.5em;
+    padding: 0 0.3em;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ground);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+  }
+  /* Inline, so the space that ties it to the word before it holds. */
+  .cite {
+    display: inline;
+    margin-inline: 0.05em;
+    padding: 0.15em 0.55em;
+    font-size: 0.75em;
+    vertical-align: 0.15em;
+  }
+  .entry .entry-words {
+    margin-top: 0.25rem;
+    max-width: 44em;
+    line-height: 1.5;
+  }
+  .entry .entry-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.6rem;
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .entry-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--leaf);
+  }
+  .entry-room {
+    font-weight: 700;
+  }
+  .entry:hover,
+  .entry[data-chosen],
+  li:target > .entry {
+    background: var(--wash);
+  }
+  .entry:hover .entry-title > span:last-child,
+  .entry[data-chosen] .entry-title > span:last-child {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .entry[data-chosen] {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .entry mark {
+    /* As tall as the letters: the display face's own box is far taller. */
+    background: linear-gradient(color-mix(in oklab, var(--leaf) 34%, var(--ground)) 0 0) 0 55% / 100% 1.25em no-repeat;
+    color: var(--ink);
+  }
+  .entries {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ask-results {
+    margin-top: 1.75rem;
+  }
+  .ask-results > h2 {
+    margin-bottom: 0.9rem;
+  }
+  .ask-nothing {
+    max-width: 38em;
+  }
+
+  /* ------------------------------------------------ the wait */
+  .ask-wait {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+    min-height: 4.5rem;
+    font-size: 1.125rem;
+  }
+  .ask-ring {
+    width: 4.5rem;
+    height: 4.5rem;
+    flex: none;
+  }
+  .ask-ring circle {
+    fill: color-mix(in oklab, var(--leaf) 24%, var(--ground));
+  }
+  .ask-ring circle[data-lit] {
+    fill: var(--leaf);
+  }
+
+  /* ------------------------------------------------ an answer */
+  .ask-answer {
+    display: grid;
+    gap: 1.75rem clamp(1.75rem, 4vw, 3rem);
+    margin-top: 2rem;
+  }
+  @media (min-width: 60rem) {
+    .ask-answer:not([data-alone]) {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    }
+  }
+  .ask-words h2 {
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    line-height: 1.2;
+  }
+  .ask-md {
+    margin-top: 0.9rem;
+    max-width: 38em;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .ask-md > * + * {
+    margin-top: 0.8rem;
+  }
+  .md-list {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .md-list ::marker {
+    color: var(--leaf);
+  }
+  ol.md-list {
+    list-style: decimal;
+  }
+  .ask-words .ask-small {
+    margin-top: 1rem;
+  }
+  .ask-sources h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .ask-sources ol {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ask-sources li {
+    scroll-margin: 6rem;
+  }
+
+  /* ------------------------------------------------ a standing answer, and "cannot answer now" */
+  .ask-standing {
+    margin-top: 2rem;
+    padding: 1.25rem 1.4rem;
+    border: 2px solid var(--accent);
+    border-radius: 1.1rem;
+    background: var(--surface);
+    max-width: 46rem;
+  }
+  .ask-standing > * + * {
+    margin-top: 0.6rem;
+  }
+  .ask-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
+  }
+  .ask-cannot {
+    margin-top: 1.75rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 0.7rem;
+    background: var(--wash);
+    font-size: 1.0625rem;
+  }
+
+  /* ------------------------------------------------ earlier in this tab */
+  .ask-earlier {
+    margin-top: 2.5rem;
+  }
+  .ask-earlier details {
+    border-bottom: 1px solid var(--rule);
+  }
+  .ask-earlier summary {
+    padding: 0.8rem 0;
+    cursor: pointer;
+  }
+  .ask-earlier details > :not(summary) {
+    margin: 0.25rem 0 1.5rem;
+  }
+  .ask-earlier .ask-words h2 {
+    display: none;
+  }
+
+  /* ------------------------------------------------ what this is, and what it keeps */
+  .ask-facts {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(3rem, 8vw, 5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 48rem) {
+    .ask-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ask-facts > .ask-links {
+      grid-column: 1 / -1;
+    }
+  }
+  .ask-facts div > p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 30rem) {
+    .ask-head {
+      align-items: flex-start;
+    }
+    .ask-field {
+      padding-left: 0.8rem;
+      gap: 0.25rem;
+    }
+    .ask-glass {
+      display: none;
+    }
+    .ask button.ask-send {
+      min-width: 0;
+      padding: 0 1rem;
+    }
+    .ask button.ask-clear {
+      padding: 0 0.4rem;
+    }
+  }
+}
+
+/* Motion that answers a person, and nothing else: an answer arrives, a light comes on. Reduced motion gets none. */
+@media (prefers-reduced-motion: no-preference) {
+  .ask-ring circle {
+    transition: fill 600ms ease-out;
+  }
+  .ask > .ask-answer,
+  .ask > .ask-cannot {
+    animation: ask-arrive 260ms ease-out both;
+  }
+  @keyframes ask-arrive {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-ring {
+    display: none;
+  }
+}

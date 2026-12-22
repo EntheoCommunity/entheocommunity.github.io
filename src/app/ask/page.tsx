@@ -1,22 +1,49 @@
 import type { Metadata } from "next";
 import AskBox from "@/components/AskBox";
 import WhereYouAre from "@/components/WhereYouAre";
-import { askText } from "@/data/ask";
+import { askFacts, askText } from "@/data/ask";
 import { site } from "@/data/site";
+import "./ask.css";
 
 export const metadata: Metadata = {
   title: `${askText.title} · ${site.name}`,
-  description: askText.lead,
+  description: askText.description,
 };
 
 export default function AskPage() {
   return (
-    <div className="frame below-ribbon flex flex-1 flex-col pb-20">
-      <WhereYouAre room={askText.title} />
-      <h1 className="text-[clamp(2.4rem,7vw,4.25rem)] leading-[1.05] tracking-[-0.02em]">{askText.title}</h1>
-      <p className="prose-serif mt-5 text-ink-soft">{askText.lead}</p>
-      <p className="review-line">{askText.review}</p>
+    <div className="frame ask-page flex flex-1 flex-col pb-20">
+      <div className="beside-ribbon">
+        <WhereYouAre room={askText.title} />
+      </div>
+      <div className="ask-head">
+        {/* The community's own mark, whole and as it is: brand-assets/BRAND-GUIDELINES.md. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- a static export: no image server */}
+        <img src="/assets/brand/entheo-community-mark-512.png" alt="Entheo Community's mark" width={128} height={128} />
+        <div>
+          <h1>{askText.title}</h1>
+          <p>{askText.lead}</p>
+        </div>
+      </div>
       <AskBox />
+      <section className="ask-facts" aria-label="About this page">
+        {askFacts.map((f) => (
+          <div key={f.title}>
+            <h2>{f.title}</h2>
+            {f.lines.map((l) => (
+              <p key={l}>{l}</p>
+            ))}
+          </div>
+        ))}
+        <p className="ask-links">
+          <a href={askText.theirFaqs.href} rel="noopener noreferrer" className="text-link">
+            {askText.theirFaqs.label}
+          </a>
+          <a href={askText.theirContact.href} rel="noopener noreferrer" className="text-link">
+            {askText.theirContact.label}
+          </a>
+        </p>
+      </section>
     </div>
   );
 }

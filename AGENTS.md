@@ -47,11 +47,12 @@ pages instead. Never change `ready` or `indexable` without the community's word.
 ```sh
 npm ci
 npm run lint
+npm test
 npm run build
 python3 -I scripts/check-links.py
 ```
 
-All four must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
+All five must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
 switch a check off to make it pass. Stop a preview server when you are done with it.
 
 ## How a change is offered

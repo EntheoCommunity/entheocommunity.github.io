@@ -125,13 +125,13 @@ export const faqData: FaqCategory[] = [
         id: "remembers",
         question: "What does this site remember?",
         answer:
-          "Nothing. It keeps no record of who visits or what they read. On the Ask page, a conversation lives only in the open browser tab and is gone when the tab closes. When the Ask page is connected to the community's helper service, L.E.X.I., it says so above the box before the first question is sent: then the question's text, and the few turns before it, go to that service, and nothing else does. When it is not, the page looks its answers up inside itself, and nothing typed there leaves it.",
+          "Nothing. It keeps no record of who visits or what they read. On the Ask page, the search runs in the browser, and a conversation lives only in the open tab and is gone when the tab closes. When the Ask page is connected to L.E.X.I.'s helper service, the page says so: a question goes there only when a visitor presses Ask, with up to three earlier questions from the same tab, and nothing else does. The page lists what that service does with it.",
       },
       {
         id: "ask",
         question: "What is the Ask page?",
         answer:
-          "A way to look up answers in Entheo Community's own published words, with L.E.X.I., the community's helper (a working name, the community's to change). When the page is connected to L.E.X.I.'s helper service, a language model writes each answer from the community's public pages and handbook alone; otherwise the page looks the answer up itself, among this site's questions and the handbook's deeper dives. Either way it is not a person, each answer shows where it comes from, and when nothing close is found it says so and points to the community's own pages.",
+          "One box that searches and asks. As a visitor types, it searches this site: its questions, the handbook's deeper dives and its pages. When a visitor presses Ask, L.E.X.I., the helper (a working name, the community's to change), answers from Entheo Community's own published words: a language model writes the answer from those words alone and names the pages it used. It is not a person. When it finds nothing it says so, and when it cannot answer, the search still works.",
         more: { label: "Ask L.E.X.I.", href: "/ask/" },
       },
       {
@@ -160,9 +160,9 @@ export const faqData: FaqCategory[] = [
       },
       {
         id: "founded",
-        question: "Who founded it, and when?",
+        question: "When was it founded?",
         answer:
-          "For Entheo Community founder Moshe Jacobson, it has always been about creating and holding safe space. … culminating on October 3, 2023 with the official ratification of Entheo Community’s founding documents and the intention to become a nationwide network of active local entheogenic communities, grounded in a religious and educational framework.",
+          "… culminating on October 3, 2023 with the official ratification of Entheo Community’s founding documents and the intention to become a nationwide network of active local entheogenic communities, grounded in a religious and educational framework.",
         quoted: true,
         source: FOUNDED,
       },

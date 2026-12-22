@@ -39,6 +39,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Test the Ask page's logic
+        run: npm test
+
       # The Ask page's one setting. Unset (the default), it looks answers up inside the page and nothing typed there
       # leaves it. Set the repository variable NEXT_PUBLIC_ASK_ENDPOINT (Settings → Secrets and variables → Actions →
       # Variables) to the helper service's https address, e.g. https://entheo-ask.vercel.app/api/ask, and run this

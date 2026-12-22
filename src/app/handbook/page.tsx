@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Archive, Flame, HeartHandshake, Languages, Scale, ShieldCheck, Sprout, UserRound, type LucideIcon } from "lucide-react";
 import FaqLegend from "@/components/FaqLegend";
+import OpenFromLink from "@/components/OpenFromLink";
 import WhereYouAre from "@/components/WhereYouAre";
 import { handbookData, handbookIntro, handbookSource } from "@/data/handbook";
 import { faqIntro } from "@/data/faq";
@@ -32,6 +33,7 @@ function day(iso: string) {
 export default function HandbookPage() {
   return (
     <div className="frame below-ribbon flex flex-1 flex-col pb-20">
+      <OpenFromLink />
       <WhereYouAre room={handbookIntro.title} />
       <h1 className="text-[clamp(2.2rem,6.5vw,4rem)] leading-[1.05] tracking-[-0.02em]">{handbookIntro.title}</h1>
       <p className="prose-serif mt-5 text-ink-soft">{handbookIntro.lead}</p>

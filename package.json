@@ -4,12 +4,13 @@
   "private": true,
   "description": "A small about-me site, served by GitHub Pages. Every word lives in src/data.",
   "engines": {
-    "node": ">=20.9"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/build-search.mjs",
     "lint": "eslint",
+    "test": "node --test tests/*.test.ts",
     "check-links": "python3 -I scripts/check-links.py"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.4.3",
+    "pagefind": "^1.6.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
