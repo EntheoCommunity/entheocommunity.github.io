@@ -648,7 +648,10 @@ html:has(dialog.lightbox[open]) {
     margin: 0 0.5rem 0 0.1rem;
     color: var(--rule);
   }
+  /* Beside the full bar there is no room for the room's name (it ran under "Questions" on the longer ones, Dec 22), and
+     the bar itself marks the room you are in. */
   .brand-here {
+    display: none;
     color: var(--accent-ink);
     font-size: 0.9375rem;
     white-space: nowrap;
@@ -796,176 +799,7 @@ html:has(dialog.lightbox[open]) {
     color: var(--ink);
   }
 }
-/* The Ask page. */
-@layer components {
-  .ask {
-    margin-top: 1.75rem;
-    max-width: 44rem;
-  }
-  .ask-what {
-    color: var(--ink);
-  }
-  .ask-privacy {
-    margin-top: 0.6rem;
-    padding: 0.55rem 0.85rem;
-    border-left: 3px solid var(--leaf);
-    background: var(--wash);
-    font-size: 0.9375rem;
-  }
-  .ask-log {
-    margin-top: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-  .ask-msg {
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--rule);
-    border-radius: 0.8rem;
-    background: var(--surface);
-  }
-  .ask-user {
-    align-self: flex-end;
-    max-width: 85%;
-    border-color: color-mix(in oklab, var(--accent) 40%, var(--rule));
-  }
-  .ask-msg > * + *,
-  .ask-standing > * + * {
-    margin-top: 0.5rem;
-  }
-  .ask-who {
-    font-size: 0.8125rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .ask-found {
-    list-style: none;
-    margin: 0.6rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-  .ask-found-q {
-    font-weight: 600;
-  }
-  .ask-found blockquote,
-  .ask-md blockquote {
-    margin-top: 0.3rem;
-    border-left: 3px solid var(--leaf);
-    padding-left: 0.85rem;
-  }
-  .ask-src {
-    font-size: 0.875rem;
-    color: var(--ink-soft);
-  }
-  .ask-standing-title {
-    font-weight: 700;
-    color: var(--accent-ink);
-  }
-  .ask-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.1rem;
-  }
-  .ask-md > * + * {
-    margin-top: 0.5rem;
-  }
-  .md-list {
-    padding-left: 1.25rem;
-    list-style: disc;
-  }
-  ol.md-list {
-    list-style: decimal;
-  }
-  .ask-sources {
-    list-style: none;
-    padding: 0;
-    font-size: 0.9rem;
-  }
-  .ask-thinking {
-    color: var(--ink-soft);
-    font-size: 0.9375rem;
-  }
-  .ask-examples {
-    margin-top: 1.25rem;
-  }
-  .ask-examples ul {
-    list-style: none;
-    margin: 0.4rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .ask-example,
-  .ask-clear {
-    font: inherit;
-    font-size: 0.9375rem;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .ask-clear {
-    margin-top: 0.6rem;
-    border-radius: 0.5rem;
-  }
-  .ask-form {
-    margin-top: 1.25rem;
-  }
-  .ask-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-  }
-  .ask-row {
-    display: flex;
-    gap: 0.6rem;
-    align-items: stretch;
-  }
-  .ask-row textarea {
-    flex: 1;
-    min-width: 0;
-    font: inherit;
-    padding: 0.6rem 0.75rem;
-    border: 1px solid color-mix(in oklab, var(--ink-soft) 55%, var(--rule));
-    border-radius: 0.6rem;
-    background: var(--surface);
-    color: var(--ink);
-    resize: vertical;
-  }
-  .ask-send {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0 1rem;
-    border: 0;
-    border-radius: 0.6rem;
-    background: var(--accent);
-    color: var(--ground);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .ask-send .room-icon {
-    color: var(--ground);
-  }
-  .ask-send:disabled {
-    opacity: 0.55;
-    cursor: default;
-  }
-  .ask-row textarea:focus-visible,
-  .ask-send:focus-visible,
-  .ask-example:focus-visible,
-  .ask-clear:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
+/* The Ask page has its own sheet: src/app/ask/ask.css. */
 /* Dec 17, evening: the community's own opening on the front page, and a foot like its own site's. */
 @layer components {
   .welcome-band {
@@ -1024,11 +858,5 @@ html:has(dialog.lightbox[open]) {
     margin-top: 0.6rem;
     font-size: 0.875rem;
     color: var(--ink-soft);
-  }
-}
-@layer components {
-  .ask-count {
-    margin-top: 0.3rem;
-    text-align: right;
   }
 }
