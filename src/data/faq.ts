@@ -125,13 +125,13 @@ export const faqData: FaqCategory[] = [
         id: "remembers",
         question: "What does this site remember?",
         answer:
-          "Nothing. It keeps no record of who visits or what they read. On the Ask page, the search runs in the browser, and a conversation lives only in the open tab and is gone when the tab closes. When the Ask page is connected to L.E.X.I.'s helper service, the page says so: a question goes there only when a visitor presses Ask, with up to three earlier questions from the same tab, and nothing else does. The page lists what that service does with it.",
+          "One small thing, on your own device: whether you left L.E.X.I., the helper in the corner, open. Clearing this site's data in your browser removes it. The site keeps no record of who visits or what they read. The search runs in the browser, on the Ask page and in the corner alike, and a conversation lives only in the open tab and is gone when the tab closes. When L.E.X.I. is connected to its helper service, the page says so: a question goes there only when a visitor presses Ask, with up to three earlier questions from the same tab, and nothing else does. The page lists what that service does with it.",
       },
       {
         id: "ask",
         question: "What is the Ask page?",
         answer:
-          "One box that searches and asks. As a visitor types, it searches this site: its questions, the handbook's deeper dives and its pages. When a visitor presses Ask, L.E.X.I., the helper (a working name, the community's to change), answers from Entheo Community's own published words: a language model writes the answer from those words alone and names the pages it used. It is not a person. When it finds nothing it says so, and when it cannot answer, the search still works.",
+          "One box that searches and asks. As a visitor types, it searches this site: its questions, the handbook's deeper dives and its pages. When a visitor presses Ask, L.E.X.I., the helper (a working name, the community's to change), answers from Entheo Community's own published words: a language model writes the answer from those words alone and names the pages it used. It is not a person. When it finds nothing it says so, and when it cannot answer, the search still works. On every other page L.E.X.I. rests in the corner and opens the same box.",
         more: { label: "Ask L.E.X.I.", href: "/ask/" },
       },
       {

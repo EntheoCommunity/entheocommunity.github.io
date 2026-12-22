@@ -1,0 +1,312 @@
+/*
+ * L.E.X.I. in the corner of every page. The colours are the site's own (globals.css). The bud is this page's one drawing:
+ * leaf green, in a cup of the community's wine.
+ */
+@layer components {
+  .lexi {
+    position: relative;
+    z-index: 40;
+  }
+
+  /* ------------------------------------------------ small: resting, or holding a question */
+  .lexi-bud {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: min(19rem, calc(100vw - 2rem));
+    min-height: 3.5rem;
+    padding: 0.3rem 1.1rem 0.3rem 0.5rem;
+    border: 1px solid color-mix(in oklab, var(--leaf) 55%, var(--ground));
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 0 6px 22px color-mix(in oklab, var(--tone-deep) 22%, transparent);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .lexi-bud:hover {
+    border-color: var(--leaf);
+  }
+  .lexi-bud .bud {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .lexi-label {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .lexi-words {
+    min-width: 0;
+  }
+  .lexi-held,
+  .lexi-state {
+    display: block;
+  }
+  .lexi-held {
+    overflow: hidden;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lexi-state {
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+  .lexi-bud[data-small="holding"] {
+    border-radius: 1.1rem;
+    border-color: var(--accent);
+  }
+
+  /* ------------------------------------------------ open: a panel beside the page */
+  .lexi-panel {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    width: 25rem;
+    max-height: min(42rem, calc(100dvh - var(--header-h) - 2rem));
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--ground));
+    border-radius: 1.1rem;
+    background: var(--ground);
+    box-shadow: 0 14px 44px color-mix(in oklab, var(--tone-deep) 32%, transparent);
+    overflow: hidden;
+  }
+  .lexi-panel[hidden] {
+    display: none;
+  }
+  .lexi-head {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.5rem 0.4rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .lexi-head .bud {
+    width: 3rem;
+    height: 3rem;
+    /* The open petals reach past the drawing's own box on both sides. */
+    margin-inline: 0.5rem 0.75rem;
+  }
+  .lexi-head h2 {
+    flex: 1;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .lexi-tool {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .lexi-tool:hover {
+    background: var(--ground);
+    color: var(--ink);
+  }
+  .lexi-tool svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .lexi-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  /* The Ask page's own box, fitted to a narrow place. */
+  .lexi-panel .ask {
+    margin-top: 0;
+  }
+  .lexi-panel .ask-field {
+    gap: 0.25rem;
+    padding: 0.3rem 0.3rem 0.3rem 0.8rem;
+    border-radius: 0.9rem;
+  }
+  .lexi-panel .ask-glass {
+    display: none;
+  }
+  .lexi-panel .ask-field input {
+    padding: 0.5rem 0.2rem;
+    font-size: 1.0625rem;
+  }
+  .lexi-panel .ask button.ask-send {
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    font-size: 1rem;
+  }
+  .lexi-panel .ask button.ask-clear {
+    padding: 0 0.4rem;
+  }
+  .lexi-panel .ask-under {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .lexi-panel .ask-examples,
+  .lexi-panel .ask-results,
+  .lexi-panel .ask-wait,
+  .lexi-panel .ask-standing,
+  .lexi-panel .ask-cannot,
+  .lexi-panel .ask .ask-answer {
+    margin-top: 1.1rem;
+  }
+  .lexi-panel .ask .ask-answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lexi-panel .ask h2 {
+    font-size: 1.0625rem;
+  }
+  .lexi-panel .ask-words h2 {
+    font-size: 1.25rem;
+  }
+  .lexi-panel .ask-examples ul {
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+  }
+  .lexi-panel .ask-examples button {
+    font-size: 0.9375rem;
+  }
+  .lexi-panel .ask-md {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .lexi-panel .entry {
+    padding: 0.6rem 0.6rem 0.6rem 0.8rem;
+    font-size: 0.9375rem;
+  }
+  .lexi-panel .entry .entry-title {
+    font-size: 1.0625rem;
+  }
+  .lexi-panel .ask-wait {
+    font-size: 1rem;
+  }
+
+  /* ------------------------------------------------ on a phone: a drawer from the foot of the screen */
+  @media (max-width: 47.99rem) {
+    .lexi-panel {
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      max-height: 82dvh;
+      border-width: 1px 0 0;
+      border-radius: 1.1rem 1.1rem 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .lexi-bud[data-small="resting"] {
+      padding: 0.3rem;
+    }
+    /* The bud alone: its button still says its name to a screen reader. */
+    .lexi-bud[data-small="resting"] .lexi-words {
+      display: none;
+    }
+  }
+
+  @media print {
+    .lexi {
+      display: none;
+    }
+  }
+
+  /* ------------------------------------------------ the bud */
+  .bud {
+    flex: none;
+    overflow: visible;
+  }
+  .bud path[data-petal],
+  .bud-front {
+    stroke: var(--surface);
+    stroke-width: 1.4;
+    transform-origin: 32px 56px;
+  }
+  .bud path[data-petal="-2"],
+  .bud path[data-petal="2"] {
+    fill: color-mix(in oklab, var(--leaf) 62%, var(--ground));
+  }
+  .bud path[data-petal="-1"],
+  .bud path[data-petal="1"] {
+    fill: color-mix(in oklab, var(--leaf) 82%, var(--ground));
+  }
+  .bud-front {
+    fill: var(--leaf);
+  }
+  .bud-cup {
+    fill: var(--accent);
+  }
+  .bud path[data-petal="-2"] {
+    transform: rotate(-17deg);
+  }
+  .bud path[data-petal="-1"] {
+    transform: rotate(-9deg);
+  }
+  .bud path[data-petal="1"] {
+    transform: rotate(9deg);
+  }
+  .bud path[data-petal="2"] {
+    transform: rotate(17deg);
+  }
+  .bud[data-open] path[data-petal="-2"] {
+    transform: rotate(-62deg);
+  }
+  .bud[data-open] path[data-petal="-1"],
+  .lexi-bud:hover path[data-petal="-1"],
+  .lexi-bud:focus-visible path[data-petal="-1"] {
+    transform: rotate(-32deg);
+  }
+  .bud[data-open] path[data-petal="1"],
+  .lexi-bud:hover path[data-petal="1"],
+  .lexi-bud:focus-visible path[data-petal="1"] {
+    transform: rotate(32deg);
+  }
+  .bud[data-open] path[data-petal="2"] {
+    transform: rotate(62deg);
+  }
+  .bud-face ellipse {
+    fill: var(--ground);
+  }
+  .bud-face path {
+    fill: none;
+    stroke: var(--ground);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+}
+
+/* Motion answers a press and nothing else. Coming back open on a new page, or with reduced motion, nothing moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .bud path[data-petal] {
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lexi-panel[data-by-hand] {
+    animation: lexi-open 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .lexi-panel[data-by-hand] .bud path[data-petal] {
+    animation: bud-open 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 80ms backwards;
+  }
+  @keyframes lexi-open {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  @keyframes bud-open {
+    from {
+      transform: rotate(0deg);
+    }
+  }
+}

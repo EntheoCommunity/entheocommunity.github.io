@@ -5,8 +5,10 @@ import { BookOpen, CalendarDays, House, MessageCircleQuestion, MessagesSquare, S
 import AskAnswer, { Standing } from "@/components/AskAnswer";
 import AskEntry from "@/components/AskEntry";
 import AskWait from "@/components/AskWait";
-import { askText } from "@/data/ask";
+import LexiName from "@/components/LexiName";
+import { askText, companionText } from "@/data/ask";
 import { askService, atOnce, MAX_QUESTION, type Reply } from "@/lib/ask";
+import type { News } from "@/lib/companion";
 import { guard, isCrisis } from "@/lib/guard";
 import type { Room, SearchRecord } from "@/lib/records";
 import { excerpt, lookUp, mark, search, warmUp } from "@/lib/search";
@@ -49,8 +51,12 @@ function Result({ r, query, option }: { r: SearchRecord; query: string; option?:
 /**
  * One box that searches and asks. Typing searches this site, in the browser. Enter (or Ask) asks L.E.X.I. The search
  * results stay whatever L.E.X.I. does. Nothing is stored: the conversation lives in this tab's memory only.
+ *
+ * `small` is the same box in the companion's drawer: fewer first questions and results, and no links or keys of its own.
+ * `onNews` tells the companion which question it holds.
  */
-export default function AskBox() {
+export default function AskBox({ small = false, onNews }: { small?: boolean; onNews?: (news: News | null) => void }) {
+  const few = small ? 3 : FEW;
   const [text, setText] = useState("");
   /** What the results on the page were found for. */
   const [query, setQuery] = useState("");
@@ -70,7 +76,7 @@ export default function AskBox() {
   const stop = useRef<AbortController | null>(null);
 
   const typing = !asked && !waiting && query !== "";
-  const shown = all ? found : found.slice(0, FEW);
+  const shown = all ? found : found.slice(0, few);
   const crisis = typing ? guard(text) : null;
 
   /** Find `q` after a short pause, and let only the newest search write to the page. */
@@ -104,6 +110,7 @@ export default function AskBox() {
 
   function type(v: string) {
     setAside();
+    onNews?.(null);
     setChosen(-1); // at once: Enter right after a new letter must not open the choice made for the old words
     setText(v);
     find(v, PAUSE_MS, true);
@@ -122,16 +129,19 @@ export default function AskBox() {
     let reply = atOnce(question);
     if (!reply) {
       setWaiting(question);
+      onNews?.({ question, busy: true });
       setSaid(askText.reading);
       stop.current = new AbortController();
       reply = await askService(question, before, stop.current.signal);
       setWaiting("");
       if (!reply) {
         setSaid(askText.said.stopped);
+        onNews?.(null);
         return;
       }
     }
     setAsked({ id: ++count.current, question, reply });
+    onNews?.({ question, busy: false });
     setSaid(reply.kind === "cannot" ? askText.cannot[reply.why] : reply.kind === "search" ? "" : askText.said.ready);
   }
 
@@ -143,6 +153,7 @@ export default function AskBox() {
   // A link can bring a question (/ask/?q=…). It is searched at once, and asked only when the visitor presses Enter:
   // opening a link should not send anything to the helper service.
   useEffect(() => {
+    if (small) return;
     const q = new URLSearchParams(window.location.search).get("q")?.trim().slice(0, MAX_QUESTION);
     const t = setTimeout(() => {
       if (!q || box.current?.value) return;
@@ -162,7 +173,7 @@ export default function AskBox() {
       clearTimeout(t);
       document.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [small]);
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.nativeEvent.isComposing) return;
@@ -226,7 +237,7 @@ export default function AskBox() {
             autoComplete="off"
             enterKeyHint="search"
             maxLength={MAX_QUESTION}
-            placeholder={askText.placeholder}
+            placeholder={small ? companionText.placeholder : askText.placeholder}
             value={text}
             readOnly={waiting !== ""}
             onFocus={() => void warmUp()}
@@ -244,7 +255,7 @@ export default function AskBox() {
         </div>
         <p className="ask-small ask-under">
           <span id="ask-privacy">{askText.privacy}</span> {askText.review}
-          <span className="ask-keys">{askText.keys}</span>
+          {small ? ` ${companionText.remembers}` : <span className="ask-keys">{askText.keys}</span>}
         </p>
       </form>
       <noscript>
@@ -254,11 +265,12 @@ export default function AskBox() {
         {said}
       </p>
 
+      {idle && small ? <LexiName small /> : null}
       {idle ? (
         <div className="ask-examples">
           <h2>{askText.examplesLabel}</h2>
           <ul>
-            {askText.examples.map((ex) => (
+            {(small ? askText.examples.slice(0, 3) : askText.examples).map((ex) => (
               <li key={ex}>
                 <button type="button" onClick={() => void ask(ex)}>
                   {ex}
