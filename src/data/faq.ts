@@ -160,9 +160,9 @@ export const faqData: FaqCategory[] = [
       },
       {
         id: "founded",
-        question: "Who founded it, and when?",
+        question: "When was it founded?",
         answer:
-          "For Entheo Community founder Moshe Jacobson, it has always been about creating and holding safe space. … culminating on October 3, 2023 with the official ratification of Entheo Community’s founding documents and the intention to become a nationwide network of active local entheogenic communities, grounded in a religious and educational framework.",
+          "… culminating on October 3, 2023 with the official ratification of Entheo Community’s founding documents and the intention to become a nationwide network of active local entheogenic communities, grounded in a religious and educational framework.",
         quoted: true,
         source: FOUNDED,
       },
