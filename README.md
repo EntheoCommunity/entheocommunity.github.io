@@ -144,12 +144,21 @@ answer has come. It opens by itself only on a wide screen where the visitor left
 and is not the community's mark. Its look and the Ask page's are part of the one global sheet (`src/app/globals.css`
 imports them): a component must not import its own, or the order of the style layers turns round and pages lose their layout.
 
+**On this home's other sites** (the calendar, the record and the reading room) the same corner rests on every page. They are
+sites of their own at this same address, so `scripts/build-corner.mjs` writes the companion for them, from the same
+components, into `out/lexi/`: `lexi.js`, `lexi.css`, `bud.svg`, and `corner.txt`, the markup a page carries. A change here
+reaches all of them once it is published. A site puts `lexi.css` in its head, the markup and `lexi.js` at the end of its
+body, and gives `#lexi` its own colours (the names are at the top of `src/corner/corner.css`). There the search says "the
+front site" where it says "this site" here, because that is what it searches. The bundler is the webpack inside Next.js, so
+no package was added; if a later Next.js drops it, the build stops and says so. Keep the names of these files: other sites
+point at them.
+
 **When a model is retired.** L.E.X.I. runs on free models, and a provider can withdraw one. The page then says that L.E.X.I.
 could not answer, and links to this repository's issues. The fix is in `ask-desk`, `SUSTAINABILITY.md`.
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
-- No forms, no sign-in, no cookies, no analytics and no trackers. One word is kept on the visitor's own device: whether L.E.X.I. was left open.
+- No forms, no sign-in, no cookies, no analytics and no trackers. One word is kept on the visitor's own device: whether L.E.X.I. was left open. With the Global Privacy Control signal, not even that.
 - A visitor's browser asks this site for its files and asks no other site for anything. The fonts are built in when the site is built, the icons are part of the code, and no picture is loaded from elsewhere.
 - The contact page is a list of links.
 - The support panel shows an address and copies it. It does not connect to a wallet, hold anything, take a payment or mint anything.
@@ -162,7 +171,7 @@ For a helper, or for the curious. Next.js 16, React 19, Tailwind 4, TypeScript a
 npm ci                              # install, exactly as package-lock.json says
 npm run lint
 npm test                            # the Ask page's logic, with no browser and no network
-npm run build                       # writes the site to out/, and the search index to out/pagefind/
+npm run build                       # writes the site to out/, the search index to out/pagefind/, L.E.X.I.'s corner to out/lexi/
 python3 -I scripts/check-links.py   # every link and file in out/ resolves; nothing loads from, redirects to or posts to elsewhere
 ```
 

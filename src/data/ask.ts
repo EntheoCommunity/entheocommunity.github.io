@@ -11,6 +11,10 @@ import type { StandingReason } from "../lib/guard.ts";
 /** Is the helper service part of this build? (The page's words differ when it is not.) */
 const connected = /^https:\/\//.test(process.env.NEXT_PUBLIC_ASK_ENDPOINT ?? "");
 
+/* In the corner of this home's other sites (scripts/build-corner.mjs), "this site" would be the calendar or the record,
+   and the search covers neither: there it names what it does search. */
+const here = process.env.NEXT_PUBLIC_LEXI_AWAY === "1" ? "the front site" : "this site";
+
 export const askText = {
   title: "Ask L.E.X.I.",
   lead: connected
@@ -22,7 +26,7 @@ export const askText = {
   replayRecord: "The moving pictures from this home's GitHub page, the banner and the constellation, each with a button that plays it from the start.",
   calendarRecord: "The community's gatherings and events, as a list or by month, in your own time zone, with a search of its own.",
 
-  label: "Search this site, or ask a question",
+  label: `Search ${here}, or ask a question`,
   placeholder: "What would you like to know?",
   send: connected ? "Ask" : "Search",
   stop: "Stop",
@@ -50,12 +54,12 @@ export const askText = {
   /* Search results. */
   rooms: { home: "Front page", questions: "Questions", handbook: "The handbook", ask: "Ask", calendar: "Calendar" },
   resultsLabel: "Search results",
-  onThisSite: "On this site",
+  onThisSite: `On ${here}`,
   showAll: "Show all {n} results",
   nothing: connected
-    ? "Nothing on this site matches that. L.E.X.I. also reads the community's own pages: press Ask."
-    : "Nothing on this site matches that.",
-  nothingAsked: "Nothing on this site matches that.",
+    ? `Nothing on ${here} matches that. L.E.X.I. also reads the community's own pages: press Ask.`
+    : `Nothing on ${here} matches that.`,
+  nothingAsked: `Nothing on ${here} matches that.`,
 
   /* An answer. */
   sources: "Where this comes from",
@@ -85,7 +89,7 @@ export const askText = {
   retiredAfter: "(on GitHub), who can move L.E.X.I. to a current one.",
 
   /* For a screen reader. */
-  said: { found: "{n} results on this site.", none: "No results on this site.", ready: "The answer is ready.", stopped: "Stopped." },
+  said: { found: `{n} results on ${here}.`, none: `No results on ${here}.`, ready: "The answer is ready.", stopped: "Stopped." },
 };
 
 /*
@@ -116,7 +120,7 @@ export const companionText = {
   held: "Answer kept here",
   arrived: "L.E.X.I.'s answer is ready.",
   placeholder: "Search or ask",
-  remembers: "This device remembers one thing: whether you left L.E.X.I. open.",
+  remembers: "L.E.X.I. keeps one thing on this device: whether you left L.E.X.I. open.",
 };
 
 /*
