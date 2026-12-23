@@ -138,9 +138,18 @@ the `ask-desk` repository). A question takes these steps, in order:
 Without the setting, the page is a search and nothing typed there leaves it. A link such as `/ask/?q=assembly` fills
 the box and searches. It never asks by itself.
 
+**On every other page** L.E.X.I. rests in the corner as a small bud (`src/components/Companion.tsx`). Pressed, it opens the
+same box in a panel, or in a drawer on a phone. Made small with a question in it, it holds that question and says when the
+answer has come. It opens by itself only on a wide screen where the visitor left it open. The bud is drawn for this site
+and is not the community's mark. Its look and the Ask page's are part of the one global sheet (`src/app/globals.css`
+imports them): a component must not import its own, or the order of the style layers turns round and pages lose their layout.
+
+**When a model is retired.** L.E.X.I. runs on free models, and a provider can withdraw one. The page then says that L.E.X.I.
+could not answer, and links to this repository's issues. The fix is in `ask-desk`, `SUSTAINABILITY.md`.
+
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
-- No forms, no sign-in, no cookies, no analytics and no trackers.
+- No forms, no sign-in, no cookies, no analytics and no trackers. One word is kept on the visitor's own device: whether L.E.X.I. was left open.
 - A visitor's browser asks this site for its files and asks no other site for anything. The fonts are built in when the site is built, the icons are part of the code, and no picture is loaded from elsewhere.
 - The contact page is a list of links.
 - The support panel shows an address and copies it. It does not connect to a wallet, hold anything, take a payment or mint anything.

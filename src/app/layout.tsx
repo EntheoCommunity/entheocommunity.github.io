@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Cairo, Nunito } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Companion from "@/components/Companion";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {children}
         </main>
         <SiteFooter />
+        <Companion />
       </body>
     </html>
   );

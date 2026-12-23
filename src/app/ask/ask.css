@@ -370,6 +370,9 @@
     flex-wrap: wrap;
     gap: 0.3rem 1.25rem;
   }
+  .ask-cannot > .ask-small {
+    margin-top: 0.4rem;
+  }
   .ask-cannot {
     margin-top: 1.75rem;
     padding: 0.8rem 1.1rem;
@@ -396,6 +399,40 @@
     display: none;
   }
 
+  /* ------------------------------------------------ the name, a letter to a line */
+  .ask-name {
+    margin-top: clamp(3rem, 8vw, 5rem);
+  }
+  .ask-name h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .lexi-name ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.75rem 0 0.9rem;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    line-height: 1.35;
+  }
+  /* The rest of the line follows its letter as one word would, so it reads "Listens", not "L istens". */
+  .lexi-letter {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.7em;
+    line-height: 1;
+    color: var(--accent-ink);
+  }
+  .lexi-name[data-small] ul {
+    gap: 0.15rem;
+    margin: 1.1rem 0 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .lexi-name[data-small] .lexi-letter {
+    font-size: 1.4em;
+  }
+
   /* ------------------------------------------------ what this is, and what it keeps */
   .ask-facts {
     display: grid;
@@ -408,7 +445,8 @@
     .ask-facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .ask-facts > .ask-links {
+    .ask-facts > .ask-links,
+    .ask-facts > .ask-small {
       grid-column: 1 / -1;
     }
   }

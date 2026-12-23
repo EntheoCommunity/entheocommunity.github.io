@@ -78,8 +78,45 @@ export const askText = {
   theirFaqs: { label: "Entheo Community's FAQs", href: "https://www.entheo.community/about/faqs" },
   theirContact: { label: "Contact, on their site", href: "https://www.entheo.community/contact" },
 
+  /* Under "too slow" and "cannot be reached", and at the foot of the Ask page: what to do when it keeps happening. */
+  retired: "If L.E.X.I. keeps failing to answer, the free model behind the answers may have been retired by its provider.",
+  retiredSearch: "Search still works.",
+  retiredLink: { label: "Leave a note for Christopher W", href: "https://github.com/EntheoCommunity/entheocommunity.github.io/issues" },
+  retiredAfter: "(on GitHub), who can move L.E.X.I. to a current one.",
+
   /* For a screen reader. */
   said: { found: "{n} results on this site.", none: "No results on this site.", ready: "The answer is ready.", stopped: "Stopped." },
+};
+
+/*
+ * The name, spelled out (Dec 22, 2026): a working reading of a working name, and the community's to change. Each line
+ * begins with its letter. The same four lines are in ask-desk (README.md and the helper's own page in its sources).
+ */
+export const lexiName = {
+  title: "The name, spelled out",
+  label: "L, E, X, I",
+  lines: [
+    "Listens to the question as it is asked.",
+    "Entheo Community's published words are behind every answer about the community.",
+    "X marks the source: every answer shows where it comes from.",
+    "Invites you on to the community's own pages.",
+  ],
+  note: "This is a working reading of a working name. Both are the community's to change.",
+};
+
+/* L.E.X.I. on the other pages: the small companion in the corner. */
+export const companionText = {
+  name: "L.E.X.I.",
+  label: "Ask L.E.X.I.",
+  open: "Open L.E.X.I.",
+  fold: "Make L.E.X.I. small",
+  full: "Open the full Ask page",
+  loading: "One moment.",
+  reading: "Reading",
+  held: "Answer kept here",
+  arrived: "L.E.X.I.'s answer is ready.",
+  placeholder: "Search or ask",
+  remembers: "This device remembers one thing: whether you left L.E.X.I. open.",
 };
 
 /*
@@ -114,7 +151,7 @@ export const askFacts: { title: string; lines: string[] }[] = connected
         lines: [
           "Search runs in your browser. When you press Ask, your question and up to three before it go to L.E.X.I.'s service, which runs on Vercel. The service sends them, with the passages it found, to NVIDIA, whose hosted model writes the answer.",
           "The service keeps no copy of your words. Its log holds the kind of answer, the model that wrote it and the time it took. To limit questions, it counts them under a scrambled form of your network address. Vercel keeps its own short log of requests, addresses included.",
-          "This tab holds the conversation. Close it and it is gone. A link made with “Copy a link” carries the question in the link itself.",
+          "This tab holds the conversation. Close it and it is gone. On the other pages, where L.E.X.I. rests in a corner, your device remembers one thing: whether you left L.E.X.I. open. A link made with “Copy a link” carries the question in the link itself.",
         ],
       },
     ]

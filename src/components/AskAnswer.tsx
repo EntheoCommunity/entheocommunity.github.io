@@ -1,4 +1,5 @@
 import AskEntry from "@/components/AskEntry";
+import RetiredLine from "@/components/RetiredLine";
 import { askText, standing } from "@/data/ask";
 import type { Reply, Source } from "@/lib/ask";
 import type { StandingReason } from "@/lib/guard";
@@ -48,9 +49,10 @@ export default function AskAnswer({ id, question, reply }: { id: string; questio
   if (reply.kind === "standing") return <Standing reason={reply.reason} />;
   if (reply.kind === "cannot")
     return (
-      <p className="ask-cannot" role="note">
-        {askText.cannot[reply.why]}
-      </p>
+      <div className="ask-cannot" role="note">
+        <p>{askText.cannot[reply.why]}</p>
+        {reply.why === "slow" || reply.why === "down" ? <RetiredLine /> : null}
+      </div>
     );
   if (reply.kind === "search") return null;
   const cited = reply.kind === "answer";

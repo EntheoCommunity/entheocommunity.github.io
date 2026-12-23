@@ -26,7 +26,8 @@ pages instead. Never change `ready` or `indexable` without the community's word.
 
 ## Never add these
 
-- No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies, no local storage.
+- No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies. Local storage holds one
+  thing and never more: whether L.E.X.I.'s drawer was left open (`src/lib/companion.ts`). The pages say so.
 - No forms. The contact page is a list of links.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built. Icons come from the `lucide-react` package.

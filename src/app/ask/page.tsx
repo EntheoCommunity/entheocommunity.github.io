@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import AskBox from "@/components/AskBox";
+import LexiName from "@/components/LexiName";
+import RetiredLine from "@/components/RetiredLine";
 import WhereYouAre from "@/components/WhereYouAre";
-import { askFacts, askText } from "@/data/ask";
+import { askFacts, askText, lexiName } from "@/data/ask";
 import { site } from "@/data/site";
-import "./ask.css";
+import { ENDPOINT } from "@/lib/ask";
 
 export const metadata: Metadata = {
   title: `${askText.title} · ${site.name}`,
@@ -26,6 +28,10 @@ export default function AskPage() {
         </div>
       </div>
       <AskBox />
+      <section className="ask-name" aria-labelledby="ask-name">
+        <h2 id="ask-name">{lexiName.title}</h2>
+        <LexiName />
+      </section>
       <section className="ask-facts" aria-label="About this page">
         {askFacts.map((f) => (
           <div key={f.title}>
@@ -35,6 +41,7 @@ export default function AskPage() {
             ))}
           </div>
         ))}
+        {ENDPOINT ? <RetiredLine alone /> : null}
         <p className="ask-links">
           <a href={askText.theirFaqs.href} rel="noopener noreferrer" className="text-link">
             {askText.theirFaqs.label}

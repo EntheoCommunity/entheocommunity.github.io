@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* Part of this one sheet, and never imported by a component: a sheet that loads before Tailwind turns the order of the
+   layers round, and every page loses its layout. */
+@import "./ask/ask.css";
+@import "../components/companion.css";
 
 /*
  * Colour. No colour value is written in this file. The six --tone-* values
@@ -799,7 +803,7 @@ html:has(dialog.lightbox[open]) {
     color: var(--ink);
   }
 }
-/* The Ask page has its own sheet: src/app/ask/ask.css. */
+/* The Ask page has its own sheet: src/app/ask/ask.css, imported at the top. */
 /* Dec 17, evening: the community's own opening on the front page, and a foot like its own site's. */
 @layer components {
   .welcome-band {
@@ -834,8 +838,9 @@ html:has(dialog.lightbox[open]) {
     font-size: 0.8125rem;
     color: var(--ink-soft);
   }
+  /* Room under the last links for L.E.X.I.'s corner. */
   .site-foot {
-    padding-bottom: 2rem;
+    padding-bottom: 6rem;
   }
   .site-foot-inner {
     border-top: 1px solid var(--rule);
