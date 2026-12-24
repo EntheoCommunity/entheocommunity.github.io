@@ -9,6 +9,13 @@ export type Kept = "open" | "closed";
 
 type Shelf = Pick<Storage, "getItem" | "setItem">;
 
+/** Where it is kept. Nowhere when the browser sends the Global Privacy Control signal: this home's calendar and record say
+    they keep nothing then, and L.E.X.I. rests in their corners too. */
+export function shelfIn(w: { localStorage: Shelf; navigator: object }): Shelf {
+  if ((w.navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl === true) throw new Error("asked to keep nothing");
+  return w.localStorage;
+}
+
 /** Reads it. A device that keeps nothing (a private window, storage switched off) simply starts closed. */
 export function recall(shelf: () => Shelf): Kept {
   try {

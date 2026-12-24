@@ -7,13 +7,13 @@ import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, 
 import { Maximize2, Minus } from "lucide-react";
 import LexiBud from "@/components/LexiBud";
 import { companionText as t } from "@/data/ask";
-import { keep, opensByItself, recall, smallAs, stepsAside, type News } from "@/lib/companion";
+import { keep, opensByItself, recall, shelfIn, smallAs, stepsAside, type News } from "@/lib/companion";
 
 // The box, its words and its search come only when someone opens the drawer.
 const AskBox = dynamic(() => import("@/components/AskBox"), { ssr: false, loading: () => <p className="ask-small">{t.loading}</p> });
 
 const never = () => () => {};
-const shelf = () => window.localStorage;
+const shelf = () => shelfIn(window);
 const narrow = () => window.matchMedia("(max-width: 47.99rem)").matches;
 
 /**

@@ -1,0 +1,66 @@
+/*
+ * The ground L.E.X.I.'s corner stands on when the page around it is another site's. scripts/build-corner.mjs puts every
+ * rule here under #lexi, and after it the rules of ask.css, companion.css and the few it needs from globals.css.
+ *
+ * No colour is written here. Each site hands the corner its own look, as these names: --ground --surface --ink --ink-soft
+ * --accent --accent-ink --rule --leaf --wash --tone-deep --header-h --font-display --font-sans; and --lexi-lift, how
+ * far the corner stands off the foot of the window (for a bar that is fixed there).
+ */
+
+/* First, the other site's rules for links, lists, buttons and headings are let go. */
+:where(:not(svg, svg *)) {
+  all: revert;
+}
+:where(*, ::before, ::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+:where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-size: inherit;
+  font-weight: 400;
+  text-wrap: balance;
+}
+:where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+:where(ul, ol) {
+  list-style: none;
+}
+:where(button, input) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background: transparent;
+}
+:where(svg) {
+  display: block;
+}
+:where(summary) {
+  display: list-item;
+}
+:where([hidden]) {
+  display: none !important;
+}
+:where(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+::selection {
+  background: var(--accent);
+  color: var(--ground);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

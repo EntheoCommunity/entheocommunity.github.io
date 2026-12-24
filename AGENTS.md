@@ -28,6 +28,8 @@ pages instead. Never change `ready` or `indexable` without the community's word.
 
 - No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies. Local storage holds one
   thing and never more: whether L.E.X.I.'s drawer was left open (`src/lib/companion.ts`). The pages say so.
+  The calendar, the record and the reading room show the same drawer from `/lexi/`, which the build writes: a change to
+  L.E.X.I. changes those sites too.
 - No forms. The contact page is a list of links.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built. Icons come from the `lucide-react` package.
