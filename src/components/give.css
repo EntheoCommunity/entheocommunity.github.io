@@ -1,20 +1,14 @@
 /*
- * The Donate window (GiveWindow.tsx). Its colours are the site's own (globals.css): the community's wine for the rule and
+ * The Donate window (GiveWindow.tsx) and the Donate page (app/donate/page.tsx), which share what GiveWays.tsx draws. Its colours are the site's own (globals.css): the community's wine for the rule and
  * the link, its mint for the ground.
  */
 @layer components {
-  /* In the foot, the button reads as one more of the links beside it. */
-  .give-open {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink-soft);
-    font: inherit;
-    cursor: pointer;
+  .give-page {
+    max-width: 44rem;
+    margin-bottom: 4rem;
   }
-  .give-open:hover,
-  .give-open:focus-visible {
-    color: var(--ink);
+  .give-page > * + * {
+    margin-top: 1.5rem;
   }
 
   .give {
@@ -92,7 +86,7 @@
   .give-ways li > * + * {
     margin-top: 0.6rem;
   }
-  .give-ways h3 {
+  .give-name {
     font-size: 1.1875rem;
     font-weight: 600;
     line-height: 1.3;

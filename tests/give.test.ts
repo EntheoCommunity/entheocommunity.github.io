@@ -1,4 +1,4 @@
-/* The Donate window: what its one data file may hold. */
+/* The Donate page and window: what their one data file may hold, and that both draw from it. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -19,9 +19,18 @@ test("with no ways listed there are still plain words to show", () => {
   assert.doesNotMatch(give.kept, /soon|please/i);
 });
 
-test("the window says the site takes nothing, and nothing in it could", () => {
+const files = ["components/GiveWindow.tsx", "components/GiveWays.tsx", "app/donate/page.tsx"].map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8"));
+
+test("both say the site takes nothing, and nothing in them could", () => {
   assert.match(give.foot, /takes no payment and holds nothing/);
-  assert.doesNotMatch(readFileSync(new URL("../src/components/GiveWindow.tsx", import.meta.url), "utf8"), /<(form|input|iframe|script)\b|\bfetch\(/);
+  for (const file of files) assert.doesNotMatch(file, /<(form|input|iframe|script)\b|\bfetch\(/);
+});
+
+test("the page and the window show the same thing, and the link at the foot leads to the page", () => {
+  assert.match(files[0], /<GiveWays /);
+  assert.match(files[2], /<GiveWays /);
+  assert.match(files[0], /href=\{give\.path\}/);
+  assert.equal(give.path, "/donate/");
 });
 
 test("an address is shown as people read it", () => {
