@@ -2,9 +2,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { about, askText, standing } from "../src/data/ask.ts";
-import { askService, atOnce, readReply } from "../src/lib/ask.ts";
+import { kept, keptGroups } from "../src/data/kept.ts";
+import { askService, asText, atOnce, atWords, keptFor, nextQuestions, readOn, readReply } from "../src/lib/ask.ts";
+import { closest } from "../src/lib/closest.ts";
 import { guard, isAbout, isCrisis } from "../src/lib/guard.ts";
 import { records } from "../src/lib/records.ts";
+import { runs } from "../src/lib/runs.ts";
 import { excerpt, join, lookUp, mark, search } from "../src/lib/search.ts";
 
 const ids = (q: string) => lookUp(q).map((r) => r.id);
@@ -95,7 +98,8 @@ test("the service's reply is read with care", () => {
   assert.ok(good.kind === "answer" && good.sources.length === 1 && good.sources[0].title === "Weekly Assembly");
   assert.deepEqual(readReply(200, { answer: "Limit", sources: [], refused: true, reason: "limit" }), { kind: "cannot", why: "limit" });
   assert.deepEqual(readReply(200, { answer: "Off", sources: [], refused: true, reason: "off" }), { kind: "cannot", why: "off" });
-  assert.equal(readReply(200, { answer: "Not in the sources", sources: [], refused: true, reason: "no-source" }).kind, "declined");
+  assert.equal(readReply(200, { answer: "Not in the sources", sources: [], refused: true, reason: "no-source" }).kind, "nothing");
+  assert.equal(readReply(200, { answer: "I never say who", sources: [], refused: true, reason: "safety" }).kind, "fixed");
   assert.deepEqual(readReply(500, { error: "x" }), { kind: "cannot", why: "down" });
   assert.deepEqual(readReply(200, null), { kind: "cannot", why: "down" });
 });
@@ -115,6 +119,11 @@ test("what is sent is the question and three earlier ones at most; every failure
 
   globalThis.fetch = (async () => new Response("{}", { status: 503 })) as typeof fetch;
   assert.deepEqual(await askService("q", [], never, at), { kind: "cannot", why: "slow" });
+  // Out of time, but it had found pages: they are kept, without the helper's page about itself.
+  const found = { answer: "Unavailable", refused: true, reason: "unavailable", sources: [{ title: "Entheo Community", url: "https://www.entheo.community/" }, { title: "About L.E.X.I.", url: "https://entheocommunity.github.io/ask/" }] };
+  globalThis.fetch = (async () => new Response(JSON.stringify(found), { status: 503 })) as typeof fetch;
+  const late = await askService("q", [], never, at);
+  assert.ok(late?.kind === "cannot" && late.why === "slow" && late.near?.length === 1);
   globalThis.fetch = (async () => Promise.reject(new TypeError("offline"))) as typeof fetch;
   assert.deepEqual(await askService("q", [], never, at), { kind: "cannot", why: "down" });
   globalThis.fetch = ((_u: unknown, init: RequestInit) => new Promise((_, no) => init.signal!.addEventListener("abort", () => no(new Error("aborted"))))) as typeof fetch;
@@ -125,4 +134,73 @@ test("what is sent is the question and three earlier ones at most; every failure
   const awake = setTimeout(() => {}, 1000); // a time-out signal alone does not keep Node running
   assert.deepEqual(await askService("q", [], never, at, 20), { kind: "cannot", why: "slow" });
   clearTimeout(awake);
+});
+
+test("every first question is answered on the page, with a source behind each number", () => {
+  assert.equal(new Set(kept.map((k) => k.id)).size, kept.length);
+  assert.equal(kept.length, keptGroups.reduce((n, g) => n + g.items.length, 0));
+  const ways = new Map<string, string>();
+  for (const k of kept)
+    for (const q of [k.question, ...k.asks]) {
+      assert.equal(guard(q), null, q);
+      assert.equal(keptFor(q)?.id, k.id, q);
+      assert.equal(keptFor(` hello, ${q.toUpperCase()} `)?.id, k.id, q);
+      assert.ok(!ways.has(q), `${q} is in two answers`);
+      ways.set(q, k.id);
+    }
+  for (const k of kept) {
+    const cited = [...k.answer.matchAll(/\[(\d+)\](?!\()/g)].map((m) => Number(m[1]));
+    assert.deepEqual([...new Set(cited)].sort(), k.sources.map((_, i) => i + 1), k.id);
+    assert.ok(k.sources.every((s) => s.quote && readOn(s.url)), k.id);
+  }
+  // Only the very question: anything longer goes on to the helper, and a guarded one never gets here.
+  assert.equal(keptFor("What is informed consent for a group of ten?"), undefined);
+  assert.equal(atOnce("How many grams should I take when I join?")?.kind, "standing");
+});
+
+test("the next questions are ones not asked yet, starting after the last", () => {
+  assert.deepEqual(nextQuestions(["What is Entheo Community?"]), kept.slice(1, 4).map((k) => k.question));
+  assert.deepEqual(nextQuestions(kept.map((k) => k.question)), []);
+  assert.equal(nextQuestions(["Something of my own"]).length, 3);
+});
+
+test("an answer is cut into the sentences its sources stand behind, and no letter is lost", () => {
+  for (const line of [...kept.flatMap((k) => k.answer.split("\n")), "It meets every Wednesday [1][2]. A donation is optional [1]; there is no fee.", "[1] These are listed.", "Plain words."])
+    assert.equal(runs(line).map((r) => r.text).join(""), line);
+  assert.deepEqual(runs("First thing. Second thing [1][2]. Third."), [
+    { text: "First thing. ", from: [] },
+    { text: "Second thing [1][2].", from: [1, 2] },
+    { text: " Third.", from: [] },
+  ]);
+  assert.equal(runs("See **Bold. Words** here [1].").length, 1); // never cut inside bold words
+  assert.deepEqual(runs("[a page](https://x.y/) only"), [{ text: "[a page](https://x.y/) only", from: [] }]);
+});
+
+test("a source opens the community's page at its quoted words", () => {
+  const url = "https://www.entheo.community/events/weekly-assembly";
+  assert.equal(atWords({ title: "", url, quote: "Join us every week - online." }), `${url}#:~:text=Join%20us%20every%20week%20%2D%20online.`);
+  assert.match(atWords({ title: "", url, quote: "one two three four five six seven eight nine ten eleven twelve thirteen" }), /text=one%20two%20three%20four%20five,ten%20eleven%20twelve%20thirteen$/);
+  assert.match(atWords({ title: "", url, quote: "… Join us every week. … So" }), /text=Join%20us/);
+  assert.equal(atWords({ title: "", url }), url);
+  const doc = "https://docs.google.com/document/d/x/edit?usp=sharing";
+  assert.equal(atWords({ title: "", url: doc, quote: "a" }), doc);
+  assert.equal(readOn("https://entheocommunity.github.io/ask/"), null);
+});
+
+test("what the page's own copy holds is only ever the community's quoted words", () => {
+  // Questions a newcomer asked on Dec 24, 2026 that the service did not answer in time.
+  for (const [q, page] of [["What happens at a ceremony?", "ceremony"], ["Is there a gathering near Atlanta?", "event"], ["How much does membership cost?", "entheo.community/"], ["What do you believe about God?", "entheo.community/"]]) {
+    const near = closest(q);
+    assert.ok(near.length > 0 && near.length <= 3, q);
+    assert.ok(near.some((s) => s.url.includes(page)), q);
+    for (const s of near) assert.ok(s.quote && readOn(s.url), s.title);
+  }
+  assert.deepEqual(closest("best pizza in Atlanta"), []);
+});
+
+test("copied, an answer keeps its question, its sources and whose words they are not", () => {
+  const k = kept.find((x) => x.id === "events")!;
+  const text = asText(k.question, k.answer, k.sources, askText.signature);
+  for (const part of [k.question, "[1] Upcoming Events", k.sources[0].url, "Read December", "(https://entheocommunity.github.io/calendar/)", "does not speak for the community"]) assert.ok(text.includes(part), part);
+  assert.doesNotMatch(text, /\*\*/);
 });

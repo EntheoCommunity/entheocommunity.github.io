@@ -1,41 +1,12 @@
 /*
- * The Ask page: one box, and under it what it finds. Every colour is one of the site's own (globals.css). Two rules
- * carry meaning: wine down the side of the community's own words, leaf down the side of this site's.
+ * L.E.X.I.'s answers, wherever they show: on the Ask page and in the corner's drawer (scripts/build-corner.mjs takes this
+ * sheet to the other sites too). What only the Ask page has is in room.css. Every colour is one of the site's own
+ * (globals.css). Two rules carry meaning: wine marks the community's own words, leaf marks this site's.
+ *
+ * The one bold thing is the ribbon. It is the site's own bookmark, and here it does a bookmark's work: each source is a
+ * page with a numbered ribbon in it, and the same small ribbon stands in the answer after the words that page gave.
  */
 @layer components {
-  /* The title stands beside the ribbon, not under it, so the box is near the top of the screen. */
-  .ask-page {
-    padding-top: 1.75rem;
-  }
-  @media (min-width: 48rem) {
-    .ask-head {
-      padding-left: calc(var(--ribbon-w) + 1.25rem);
-    }
-  }
-  .ask-head {
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 3vw, 2rem);
-  }
-  .ask-head img {
-    width: clamp(4.5rem, 13vw, 8rem);
-    height: auto;
-    flex: none;
-  }
-  .ask-head h1 {
-    font-size: clamp(2.4rem, 7.4vw, 4.75rem);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    font-weight: 600;
-  }
-  .ask-head p {
-    margin-top: 0.75rem;
-    max-width: 34em;
-    font-size: 1.125rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-
   /* ------------------------------------------------ the box */
   .ask {
     margin-top: clamp(1.5rem, 4vw, 2.5rem);
@@ -52,12 +23,6 @@
   .ask-field:focus-within {
     outline: 3px solid color-mix(in oklab, var(--accent) 45%, transparent);
     outline-offset: 2px;
-  }
-  .ask-glass {
-    width: 1.5rem;
-    height: 1.5rem;
-    flex: none;
-    color: var(--leaf);
   }
   .ask-field input {
     flex: 1;
@@ -92,7 +57,7 @@
     font-weight: 700;
   }
   .ask button.ask-send:disabled {
-    background: transparent;
+    background: color-mix(in oklab, var(--accent) 12%, var(--surface));
     color: var(--ink-soft);
     cursor: default;
   }
@@ -118,18 +83,8 @@
     margin-top: 0.7rem;
     padding-left: 0.2rem;
   }
-  .ask-keys {
-    display: none;
-  }
-  @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
-    .ask-keys {
-      display: block;
-    }
-  }
-
   /* ------------------------------------------------ headings inside the box's own page */
-  .ask h2,
-  .ask-facts h2 {
+  .ask h2 {
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.3;
@@ -196,31 +151,6 @@
     font-weight: 600;
     line-height: 1.35;
   }
-  .entry-number,
-  .cite {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    min-width: 1.5em;
-    height: 1.5em;
-    padding: 0 0.3em;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--ground);
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1;
-    text-decoration: none;
-  }
-  /* Inline, so the space that ties it to the word before it holds. */
-  .cite {
-    display: inline;
-    margin-inline: 0.05em;
-    padding: 0.15em 0.55em;
-    font-size: 0.75em;
-    vertical-align: 0.15em;
-  }
   .entry .entry-words {
     margin-top: 0.25rem;
     max-width: 44em;
@@ -277,51 +207,71 @@
     max-width: 38em;
   }
 
-  /* ------------------------------------------------ the wait */
+  .ask-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
+  }
+  .ask-cannot {
+    margin-top: 1.75rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 0.7rem;
+    background: var(--wash);
+  }
+
+  /* ------------------------------------------------ the wait: L.E.X.I.'s own bud */
   .ask-wait {
     display: flex;
     align-items: center;
-    gap: 1.1rem;
-    margin-top: 1.75rem;
-    min-height: 4.5rem;
+    gap: 1.5rem;
+    padding-inline: 1rem;
     font-size: 1.125rem;
   }
-  .ask-ring {
+  .ask-wait .bud {
     width: 4.5rem;
     height: 4.5rem;
-    flex: none;
   }
-  .ask-ring circle {
-    fill: color-mix(in oklab, var(--leaf) 24%, var(--ground));
+  .ask-wait .bud path[data-petal="-1"] {
+    transform: rotate(-24deg);
   }
-  .ask-ring circle[data-lit] {
-    fill: var(--leaf);
+  .ask-wait .bud path[data-petal="1"] {
+    transform: rotate(24deg);
   }
 
-  /* ------------------------------------------------ an answer */
+  /* ------------------------------------------------ an answer, with its pages beside it */
+  .ask-turn > h2 {
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
   .ask-answer {
     display: grid;
     gap: 1.75rem clamp(1.75rem, 4vw, 3rem);
-    margin-top: 2rem;
+    align-items: start;
+    margin-top: 1.1rem;
+  }
+  .ask-answer[data-alone] {
+    max-width: 44rem;
   }
   @media (min-width: 60rem) {
     .ask-answer:not([data-alone]) {
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     }
   }
-  .ask-words h2 {
-    font-size: clamp(1.5rem, 3.4vw, 2rem);
-    line-height: 1.2;
-  }
   .ask-md {
-    margin-top: 0.9rem;
     max-width: 38em;
     font-size: 1.125rem;
-    line-height: 1.65;
+    line-height: 1.7;
     overflow-wrap: anywhere;
   }
+  .ask-words > * + *,
   .ask-md > * + * {
-    margin-top: 0.8rem;
+    margin-top: 0.85rem;
+  }
+  .ask-plain-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
   }
   .md-list {
     display: grid;
@@ -335,50 +285,162 @@
   ol.md-list {
     list-style: decimal;
   }
-  .ask-words .ask-small {
-    margin-top: 1rem;
+  ol.md-list ::marker {
+    color: var(--ink);
+    font-weight: 700;
   }
+
+  /* The words a page gave light up when a visitor points at that page, or at its number. */
+  .claim[data-lit] {
+    background: linear-gradient(color-mix(in oklab, var(--leaf) 30%, var(--ground)) 0 0) 0 55% / 100% 1.35em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* The small ribbon in the answer. Its hit area reaches past the drawing. */
+  .cite {
+    position: relative;
+    display: inline-block;
+    min-width: 1.35em;
+    margin-inline: 0.1em;
+    padding: 0.25em 0.3em 0.55em;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.32em), 0 100%);
+    color: var(--ground);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: -0.1em;
+  }
+  .cite:hover,
+  .cite:focus-visible,
+  .claim[data-lit] .cite {
+    background: var(--accent-ink);
+  }
+  /* The ribbon is cut out of its box, which would cut an outline away too. */
+  .cite:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 -0.32em 0 var(--leaf);
+    clip-path: none;
+  }
+
   .ask-sources h3 {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 600;
+    color: var(--ink-soft);
   }
-  .ask-sources ol {
+  .ask-sources ol,
+  .ask-sources ul {
     display: grid;
-    gap: 0.6rem;
-    margin: 0.7rem 0 0;
+    gap: 0.7rem;
+    margin: 0.6rem 0 0;
     padding: 0;
     list-style: none;
   }
-  .ask-sources li {
+
+  /* A page of the community's, with a ribbon in it. The whole of it opens the page. */
+  .leaf {
+    position: relative;
+    padding: 0.9rem 1.1rem 0.85rem 3.6rem;
+    border: 1px solid var(--rule);
+    background: var(--surface);
     scroll-margin: 6rem;
   }
-
-  /* ------------------------------------------------ a standing answer, and "cannot answer now" */
-  .ask-standing {
-    margin-top: 2rem;
-    padding: 1.25rem 1.4rem;
-    border: 2px solid var(--accent);
-    border-radius: 1.1rem;
-    background: var(--surface);
-    max-width: 46rem;
+  .leaf[data-lit],
+  .leaf:hover {
+    border-color: var(--accent);
   }
-  .ask-standing > * + * {
-    margin-top: 0.6rem;
+  .leaf-ribbon {
+    position: absolute;
+    top: -1px;
+    left: 1rem;
+    width: 1.6rem;
+    height: 2.9rem;
+    padding-top: 0.55rem;
+    background: linear-gradient(to right, var(--accent-shade) 0 22%, var(--accent) 22% 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
+    color: var(--ground);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
   }
-  .ask-links {
+  .leaf[data-lit] .leaf-ribbon {
+    height: 4.1rem;
+  }
+  .leaf-title {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  .leaf-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .leaf-title:focus-visible {
+    outline: 0;
+  }
+  .leaf-title:focus-visible::after {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .leaf blockquote {
+    margin: 0.35rem 0 0;
+    line-height: 1.55;
+  }
+  .leaf-foot {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 1.25rem;
+    gap: 0 0.9rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
   }
-  .ask-cannot > .ask-small {
-    margin-top: 0.4rem;
+  .leaf-address {
+    overflow-wrap: anywhere;
   }
-  .ask-cannot {
-    margin-top: 1.75rem;
-    padding: 0.8rem 1.1rem;
+
+  /* ------------------------------------------------ a reply that is always the same: calm, and plainly on purpose */
+  .ask-standing {
+    max-width: 46rem;
+    margin-top: 1.1rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    border-radius: 1.1rem;
+    background: color-mix(in oklab, var(--leaf) 16%, var(--ground));
+  }
+  .ask-standing > * + * {
+    margin-top: 0.75rem;
+  }
+  .ask-standing h3 {
+    font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .ask-calls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .ask-calls a {
+    display: inline-grid;
+    place-items: center;
+    min-height: 3.25rem;
+    padding: 0 1.4rem;
     border-radius: 0.7rem;
-    background: var(--wash);
-    font-size: 1.0625rem;
+    background: var(--accent);
+    color: var(--ground);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    text-decoration: none;
   }
 
   /* ------------------------------------------------ earlier in this tab */
@@ -395,18 +457,8 @@
   .ask-earlier details > :not(summary) {
     margin: 0.25rem 0 1.5rem;
   }
-  .ask-earlier .ask-words h2 {
-    display: none;
-  }
 
   /* ------------------------------------------------ the name, a letter to a line */
-  .ask-name {
-    margin-top: clamp(3rem, 8vw, 5rem);
-  }
-  .ask-name h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
   .lexi-name ul {
     display: grid;
     gap: 0.35rem;
@@ -432,40 +484,10 @@
   .lexi-name[data-small] .lexi-letter {
     font-size: 1.4em;
   }
-
-  /* ------------------------------------------------ what this is, and what it keeps */
-  .ask-facts {
-    display: grid;
-    gap: 1.75rem clamp(2rem, 5vw, 4rem);
-    margin-top: clamp(3rem, 8vw, 5rem);
-    padding-top: 2rem;
-    border-top: 1px solid var(--rule);
-  }
-  @media (min-width: 48rem) {
-    .ask-facts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .ask-facts > .ask-links,
-    .ask-facts > .ask-small {
-      grid-column: 1 / -1;
-    }
-  }
-  .ask-facts div > p {
-    margin-top: 0.5rem;
-    font-size: 1rem;
-    line-height: 1.55;
-  }
-
   @media (max-width: 30rem) {
-    .ask-head {
-      align-items: flex-start;
-    }
     .ask-field {
       padding-left: 0.8rem;
       gap: 0.25rem;
-    }
-    .ask-glass {
-      display: none;
     }
     .ask button.ask-send {
       min-width: 0;
@@ -474,27 +496,36 @@
     .ask button.ask-clear {
       padding: 0 0.4rem;
     }
-  }
-}
-
-/* Motion that answers a person, and nothing else: an answer arrives, a light comes on. Reduced motion gets none. */
-@media (prefers-reduced-motion: no-preference) {
-  .ask-ring circle {
-    transition: fill 600ms ease-out;
-  }
-  .ask > .ask-answer,
-  .ask > .ask-cannot {
-    animation: ask-arrive 260ms ease-out both;
-  }
-  @keyframes ask-arrive {
-    from {
-      opacity: 0;
-      translate: 0 0.5rem;
+    .leaf {
+      padding-left: 3.1rem;
+    }
+    .leaf-ribbon {
+      left: 0.8rem;
+      width: 1.45rem;
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ask-ring {
-    display: none;
+
+/* Motion that answers a person, and nothing else: the pages arrive with the answer, a ribbon drops to the page being
+   pointed at, and the bud breathes while L.E.X.I. reads. Reduced motion gets none of it. */
+@media (prefers-reduced-motion: no-preference) {
+  .leaf-ribbon {
+    transition: height 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: leaf-ribbon-drop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes leaf-ribbon-drop {
+    from {
+      height: 0;
+      padding-top: 0;
+    }
+  }
+  .ask-wait .bud path[data-petal="-1"],
+  .ask-wait .bud path[data-petal="1"] {
+    animation: bud-breathe 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes bud-breathe {
+    from {
+      transform: rotate(0deg);
+    }
   }
 }

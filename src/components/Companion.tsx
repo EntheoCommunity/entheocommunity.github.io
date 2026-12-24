@@ -124,7 +124,7 @@ export default function Companion() {
             </button>
           </div>
           <div className="lexi-body">
-            <AskBox small onNews={setNews} />
+            <AskBox onNews={setNews} />
           </div>
         </div>
       ) : null}

@@ -1,0 +1,217 @@
+/*
+ * The Ask page's own room: the opening, the first questions, and the conversation with the box at its foot. How an
+ * answer and its pages look is in ask.css, which the corner shares.
+ */
+@layer components {
+  .ask-page {
+    padding-top: 1.75rem;
+  }
+  .room {
+    margin-top: 0;
+  }
+
+  /* ------------------------------------------------ the opening */
+  .ask-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 3.25rem);
+  }
+  @media (min-width: 48rem) {
+    .ask-head {
+      padding-left: calc(var(--ribbon-w) + 2rem);
+    }
+  }
+  /* The open petals reach past the drawing's own box on both sides. */
+  .ask-head .bud {
+    width: clamp(3.5rem, 11vw, 7rem);
+    height: auto;
+    aspect-ratio: 1;
+    margin-left: clamp(0.75rem, 2vw, 1.25rem);
+  }
+  .ask-head h1 {
+    font-size: clamp(2.4rem, 7.4vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+  .ask-head p {
+    margin-top: 0.7rem;
+    max-width: 36em;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .ask-head h1 + p + p {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  /* On a phone the bud stands beside the title, and the two lines have the whole width. */
+  @media (max-width: 40rem) {
+    .ask-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0 1.5rem;
+      margin-top: 0.75rem;
+    }
+    .ask-head > div {
+      display: contents;
+    }
+    .ask-head p {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .room-form {
+    margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  }
+
+  /* ------------------------------------------------ the first questions, set as a book sets its contents */
+  .starters {
+    margin-top: 1.75rem;
+  }
+  .starters dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.5rem 1.75rem;
+    margin: 0.75rem 0 0;
+  }
+  .starters dt {
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--leaf);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .starters dd {
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .starters button,
+  .room-next button {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.45rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent-ink);
+    line-height: 1.35;
+    text-align: left;
+  }
+  .starters button:hover,
+  .room-next button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ------------------------------------------------ the conversation */
+  .room-thread {
+    display: grid;
+    gap: 3rem;
+  }
+  .room[data-talking] .room-thread {
+    margin-top: 2.75rem;
+  }
+  .room .ask-turn > h2 {
+    scroll-margin-top: calc(var(--header-h) + 1.25rem);
+  }
+  .room .ask-turn > h2:focus {
+    outline: 0;
+  }
+  .room-next h2 {
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+  .room-next ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The box follows the conversation, at the foot of the screen, and settles at its end. */
+  .room[data-talking] .room-form {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 0.75rem;
+    align-items: center;
+    padding-block: 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule);
+    background: var(--ground);
+  }
+  .room[data-talking] .ask-field {
+    padding-block: 0.3rem;
+    padding-right: 0.3rem;
+  }
+  .room[data-talking] .ask-field input {
+    font-size: 1.125rem;
+  }
+  .room[data-talking] .ask-under {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+  }
+  .room button.room-over {
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    border: 0;
+    background: transparent;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ------------------------------------------------ how it works */
+  .ask-how {
+    margin-top: clamp(3rem, 8vw, 5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: var(--header-h);
+  }
+  .ask-how > h2 {
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .ask-how dl {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.25rem 0 1.75rem;
+  }
+  .ask-how dt {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .ask-how dd {
+    margin: 0.3rem 0 0;
+    max-width: 44em;
+    line-height: 1.55;
+  }
+  .ask-how dd .lexi-name ul {
+    margin-top: 0;
+  }
+  @media (min-width: 48rem) {
+    .ask-how dl > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+      column-gap: 2rem;
+    }
+    .ask-how dd {
+      grid-column: 2;
+    }
+    .ask-how dt + dd {
+      margin-top: 0;
+    }
+  }
+  .ask-how .ask-links {
+    margin-top: 0.75rem;
+  }
+}

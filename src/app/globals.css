@@ -2,6 +2,7 @@
 /* Part of this one sheet, and never imported by a component: a sheet that loads before Tailwind turns the order of the
    layers round, and every page loses its layout. */
 @import "./ask/ask.css";
+@import "./ask/room.css";
 @import "../components/companion.css";
 @import "../components/give.css";
 
@@ -804,7 +805,7 @@ html:has(dialog.lightbox[open]) {
     color: var(--ink);
   }
 }
-/* The Ask page has its own sheet: src/app/ask/ask.css, imported at the top. */
+/* The Ask page has its own sheets: src/app/ask/ask.css and room.css, imported at the top. */
 /* Dec 17, evening: the community's own opening on the front page, and a foot like its own site's. */
 @layer components {
   .welcome-band {

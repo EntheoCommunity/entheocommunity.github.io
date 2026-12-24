@@ -26,6 +26,8 @@ export interface SearchRecord {
   quoted: boolean;
   /** Where the words come from, said for a person. */
   from: string;
+  /** The community's own page or section the words are quoted from. */
+  source?: { title: string; url: string };
 }
 
 export const day = (iso: string) => {
@@ -46,6 +48,7 @@ function build(): SearchRecord[] {
         also: `${c.title} ${it.source?.label ?? ""} ${it.more?.label ?? ""}`,
         quoted: it.quoted === true,
         from: it.source ? `${it.source.label}, read ${day(it.source.read)}` : c.title,
+        source: it.quoted && it.source ? { title: it.source.label, url: it.source.href } : undefined,
       });
   for (const c of handbookData) {
     for (const it of c.items)
@@ -58,6 +61,7 @@ function build(): SearchRecord[] {
         also: `${c.title} ${it.section}`,
         quoted: true,
         from: `“${it.section}”, page ${it.page}`,
+        source: { title: `The handbook: ${it.section}, page ${it.page}`, url: handbookSource.href },
       });
     if (c.note) out.push({ id: `${c.id}-note`, url: `/handbook/#${c.id}`, room: "handbook", title: c.title, text: c.note, also: c.lead, quoted: false, from: "What stays in the handbook" });
   }

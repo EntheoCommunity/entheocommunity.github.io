@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import AskBox from "@/components/AskBox";
+import AskRoom from "@/components/AskRoom";
+import LexiBud from "@/components/LexiBud";
 import LexiName from "@/components/LexiName";
 import RetiredLine from "@/components/RetiredLine";
 import WhereYouAre from "@/components/WhereYouAre";
@@ -18,29 +19,39 @@ export default function AskPage() {
       <div className="beside-ribbon">
         <WhereYouAre room={askText.title} />
       </div>
-      <div className="ask-head">
-        {/* The community's own mark, whole and as it is: brand-assets/BRAND-GUIDELINES.md. */}
-        {/* eslint-disable-next-line @next/next/no-img-element -- a static export: no image server */}
-        <img src="/assets/brand/entheo-community-mark-512.png" alt="Entheo Community's mark" width={128} height={128} />
-        <div>
-          <h1>{askText.title}</h1>
-          <p>{askText.lead}</p>
-        </div>
-      </div>
-      <AskBox />
-      <section className="ask-name" aria-labelledby="ask-name">
-        <h2 id="ask-name">{lexiName.title}</h2>
-        <LexiName />
-      </section>
-      <section className="ask-facts" aria-label="About this page">
-        {askFacts.map((f) => (
-          <div key={f.title}>
-            <h2>{f.title}</h2>
-            {f.lines.map((l) => (
-              <p key={l}>{l}</p>
-            ))}
+      <AskRoom>
+        <div className="ask-head">
+          <LexiBud open />
+          <div>
+            <h1>{askText.title}</h1>
+            <p>{askText.lead}</p>
+            <p>
+              {askText.never}{" "}
+              <a href="#how" className="text-link">
+                {askText.how}
+              </a>
+            </p>
           </div>
-        ))}
+        </div>
+      </AskRoom>
+      <section id="how" className="ask-how" aria-labelledby="ask-how">
+        <h2 id="ask-how">{askText.how}</h2>
+        <dl>
+          {askFacts.map((f) => (
+            <div key={f.title}>
+              <dt>{f.title}</dt>
+              {f.lines.map((l) => (
+                <dd key={l}>{l}</dd>
+              ))}
+            </div>
+          ))}
+          <div>
+            <dt>{lexiName.title}</dt>
+            <dd>
+              <LexiName />
+            </dd>
+          </div>
+        </dl>
         {ENDPOINT ? <RetiredLine alone /> : null}
         <p className="ask-links">
           <a href={askText.theirFaqs.href} rel="noopener noreferrer" className="text-link">

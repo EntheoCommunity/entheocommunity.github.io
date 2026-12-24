@@ -13,6 +13,8 @@
  * To change an answer: copy the handbook's words exactly, and keep `section` and `page` true to it.
  */
 
+import { READ } from "./read.ts";
+
 export interface HandbookItem {
   id: string;
   question: string;
@@ -37,7 +39,7 @@ export interface HandbookCategory {
 export const handbookSource = {
   title: "Minister of Sacrament Ordination Training Handbook",
   href: "https://docs.google.com/document/d/1lqO1uW1rlbscVpJObPjRSyZyvRhXbWVWFgvMCr9bxKI/edit?usp=sharing",
-  read: "2026-12-17",
+  read: READ,
   /** Where Entheo links it from, publicly. */
   linkedFrom: {
     label: "How is Entheo Community's Sacrament Sourced?",
