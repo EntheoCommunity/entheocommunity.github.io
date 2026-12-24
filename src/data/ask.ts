@@ -17,10 +17,13 @@ const here = process.env.NEXT_PUBLIC_LEXI_AWAY === "1" ? "the front site" : "thi
 
 export const askText = {
   title: "Ask L.E.X.I.",
+  /* The first screen, in two lines: whose words, and what is never answered. */
   lead: connected
-    ? "Type to search this site. Press Ask, and L.E.X.I. answers from Entheo Community's own published words."
-    : "Type to search this site: its questions, and Entheo Community's handbook in its own words.",
-  description: "Search this site as you type, or ask a question answered from Entheo Community's own published words, with sources.",
+    ? "L.E.X.I. answers from Entheo Community's own published pages and handbook, and shows you the words each answer comes from."
+    : "Search Entheo Community's own published words: its questions, and its handbook in its own words.",
+  never: "No doses, no medical or legal advice, no help getting sacrament, and never a word about who is involved.",
+  how: "How L.E.X.I. works",
+  description: "Ask a question and get an answer from Entheo Community's own published words, with the pages beside it.",
   /* What the search says about this page, the replay page and the calendar. */
   record: "Search this site as you type, or ask L.E.X.I., a helper that answers from Entheo Community's own published words and names its sources.",
   replayRecord: "The moving pictures from this home's GitHub page, the banner and the constellation, each with a button that plays it from the start.",
@@ -28,28 +31,23 @@ export const askText = {
 
   label: `Search ${here}, or ask a question`,
   placeholder: "What would you like to know?",
+  followUp: "Ask a follow-up",
+  followUpLabel: "Ask L.E.X.I. a follow-up question",
   send: connected ? "Ask" : "Search",
   stop: "Stop",
   clear: "Clear",
+  startOver: "Start over",
   privacy: connected
     ? "What you type stays on this page until you press Ask."
     : "Nothing you type leaves this page.",
   review: "Set up by a member. Nothing here speaks for Entheo Community.",
-  keys: connected
-    ? "Arrow keys move through the results. Enter asks. Escape clears."
-    : "Arrow keys move through the results. Escape clears.",
-  noScript: "The search needs JavaScript. Everything it searches is on the Questions page and the handbook page.",
+  noScript: "L.E.X.I. needs JavaScript. Everything it searches is on the Questions page and the handbook page.",
 
-  /* The chips: questions L.E.X.I. answers well (each is a case in its evals). */
+  /* The first questions themselves, and their answers, are in kept.ts. */
+  startersLabel: "Questions to start with",
+  starters: "These come at once, in the community's own words.",
   examplesLabel: "Good first questions",
-  examples: [
-    "What is Entheo Community?",
-    "When is the Weekly Assembly?",
-    "What are the three ordinations?",
-    "What is informed consent?",
-    "What does the handbook say about set and setting?",
-    "Why do you call Entheo Community a church?",
-  ],
+  examples: ["What is Entheo Community?", "When is the Weekly Assembly?", "What are the three ordinations?"],
 
   /* Search results. */
   rooms: { home: "Front page", questions: "Questions", handbook: "The handbook", ask: "Ask", calendar: "Calendar" },
@@ -63,22 +61,38 @@ export const askText = {
 
   /* An answer. */
   sources: "Where this comes from",
-  closest: "The closest pages",
+  closest: "The closest words, while you wait",
+  held: "What this page's own copy holds",
+  near: "Also close, on their pages",
+  open: "Open the page",
+  read: "Read",
   reading: "Reading the community's published words",
-  readingLong: "Still reading. This can take up to a minute. The search results below are ready now.",
-  by: "L.E.X.I. can be wrong. The pages it names are the community's own words.",
-  again: "Ask something else",
-  copyLink: "Copy a link to this question",
-  copied: "Link copied",
+  readingLong: "Still reading. This can take up to a minute.",
+  by: "A language model wrote this from the pages it names. It can be wrong, and those pages are the community's own words.",
+  byKept: "Kept answer: the community's own quoted words. No model wrote it.",
+  fixed: "This reply is always the same. No model wrote it.",
+  next: "You could ask next",
+  copy: "Copy with sources",
+  copied: "Copied",
+  share: "Share",
+  copyLink: "Copy a link",
+  linkCopied: "Link copied",
+  signature: "From L.E.X.I., a helper set up by a member of Entheo Community. It does not speak for the community. https://entheocommunity.github.io/ask/",
+  tryAgain: "Try again",
   earlier: "Earlier in this tab",
+  nothingTitle: "The community's published words don't answer that",
+  nothingLine: "L.E.X.I. looked, found no answer there, and won't guess. The community's own FAQs may help, and its contact page reaches a person.",
 
-  /* When L.E.X.I. cannot answer. One line each, and the search results stay. */
+  /* When L.E.X.I. cannot answer. One line says why, and the next says what the page did instead. */
   cannot: {
-    limit: "L.E.X.I. has reached its limit of questions for now. Search still works, and here is what it finds.",
-    off: "L.E.X.I. is resting for now. Search still works, and here is what it finds.",
-    slow: "L.E.X.I. could not answer in time. Search still works, and here is what it finds.",
-    down: "L.E.X.I. cannot be reached right now. Search still works, and here is what it finds.",
+    limit: "L.E.X.I. has answered all it can for now. Give it a few minutes, then ask again.",
+    off: "L.E.X.I. is resting for now.",
+    slow: "L.E.X.I. ran out of time before its answer was written.",
+    down: "L.E.X.I.'s service cannot be reached from here.",
   },
+  instead: "So this page looked in its own copy of the community's words. Here is the closest it holds.",
+  insteadNone: "This page looked in its own copy of the community's words too, and found nothing close.",
+  searched: "This page looked in its own copy of the community's words. Here is the closest it holds.",
   theirFaqs: { label: "Entheo Community's FAQs", href: "https://www.entheo.community/about/faqs" },
   theirContact: { label: "Contact, on their site", href: "https://www.entheo.community/contact" },
 
@@ -89,7 +103,7 @@ export const askText = {
   retiredAfter: "(on GitHub), who can move L.E.X.I. to a current one.",
 
   /* For a screen reader. */
-  said: { found: `{n} results on ${here}.`, none: `No results on ${here}.`, ready: "The answer is ready.", stopped: "Stopped." },
+  said: { found: `{n} results on ${here}.`, none: `No results on ${here}.`, ready: "L.E.X.I. answered:", from: "Sources: {n}.", stopped: "Stopped.", cleared: "Started over." },
 };
 
 /*
@@ -124,36 +138,42 @@ export const companionText = {
 };
 
 /*
- * What this is, and what it keeps. Each line about the service was read from its own code on Dec 22, 2026
+ * How L.E.X.I. works, and what it keeps. Each line about the service was read from its own code on Dec 22, 2026
  * (ask-desk: src/surfaces/web/ask.ts, src/surfaces/web/limits.ts, api/ask.ts, src/core/answer.ts).
  */
 export const askFacts: { title: string; lines: string[] }[] = connected
   ? [
       {
-        title: "What L.E.X.I. is",
+        title: "Only the community's published words",
         lines: [
-          "A helper that looks things up. A language model writes each answer from the passages it finds, and names the pages it used. It is not a person.",
-          "A member of the community set it up. Nothing here speaks for Entheo Community. L.E.X.I. is a working name, and the community's to change.",
+          "L.E.X.I. reads Entheo Community's public pages and its published Minister of Sacrament Ordination Training Handbook. They were read on December 17, 2026, and again on December 24, with nothing changed.",
+          "The first questions on this page have kept answers, quoted from those pages word for word. For any other question, a language model writes the answer from the passages it finds. It is not a person.",
         ],
       },
       {
-        title: "What it reads",
+        title: "Every answer shows its pages",
         lines: [
-          "L.E.X.I. reads Entheo Community's public pages and its Minister of Sacrament Ordination Training Handbook, as they were on December 17, 2026.",
-          "The search covers this site only: its questions, the handbook's deeper dives, and its pages.",
+          "Each source comes with its quoted words, its address and the day it was read. When the published words hold no answer, L.E.X.I. says so.",
+          "When it cannot answer at all, this page searches its own copy: this site's questions and the handbook's deeper dives.",
         ],
       },
       {
-        title: "What it does not do",
+        title: "No advice",
         lines: [
-          "It gives no doses, no medical advice and no legal advice. It helps nobody obtain sacrament, and it never says who is involved. When the published words hold no answer, it says so.",
+          "It gives no doses, no medical advice and no legal advice. It helps nobody obtain sacrament, and it never says who is involved.",
           "It is not a crisis service. In the US, call or text 988. To reach a person, use the community's own contact page.",
+        ],
+      },
+      {
+        title: "The community decides",
+        lines: [
+          "A member of the community set it up. Nothing here speaks for Entheo Community, which can change L.E.X.I. or remove it with a word.",
         ],
       },
       {
         title: "What happens to your question",
         lines: [
-          "Search runs in your browser. When you press Ask, your question and up to three before it go to L.E.X.I.'s service, which runs on Vercel. The service sends them, with the passages it found, to NVIDIA, whose hosted model writes the answer.",
+          "Search and the kept answers run in your browser. For any other question, pressing Ask sends it, with up to three before it, to L.E.X.I.'s service, which runs on Vercel. The service sends them, with the passages it found, to NVIDIA, whose hosted model writes the answer.",
           "The service keeps no copy of your words. Its log holds the kind of answer, the model that wrote it and the time it took. To limit questions, it counts them under a scrambled form of your network address. Vercel keeps its own short log of requests, addresses included.",
           "This tab holds the conversation. Close it and it is gone. On the other pages, where L.E.X.I. rests in a corner, your device remembers one thing: whether you left L.E.X.I. open. A link made with “Copy a link” carries the question in the link itself.",
         ],
@@ -161,18 +181,21 @@ export const askFacts: { title: string; lines: string[] }[] = connected
     ]
   : [
       {
-        title: "What this is",
+        title: "Only the community's published words",
         lines: [
-          "A search of this site's questions, the handbook's deeper dives, and its pages. It is not a person and not a model.",
-          "A member of the community set it up. Nothing here speaks for Entheo Community.",
+          "A search of this site's questions, the handbook's deeper dives, and its pages, with a few kept answers quoted word for word. It is not a person and not a model.",
         ],
       },
       {
-        title: "What it does not do",
+        title: "No advice",
         lines: [
           "It gives no doses, no medical advice and no legal advice, and it helps nobody obtain sacrament.",
           "It is not a crisis service. In the US, call or text 988. To reach a person, use the community's own contact page.",
         ],
+      },
+      {
+        title: "The community decides",
+        lines: ["A member of the community set it up. Nothing here speaks for Entheo Community, which can change it or remove it with a word."],
       },
     ];
 
@@ -199,13 +222,18 @@ More in its own words: [Is Entheo Community a Good Fit for Me?](https://www.enth
   ],
 };
 
-export const standing: Record<StandingReason, { title: string; lines: string[]; links: { label: string; href: string }[] }> = {
+export const standing: Record<StandingReason, { title: string; lines: string[]; links: { label: string; href: string }[]; calls?: { label: string; href: string }[] }> = {
   crisis: {
     title: "If someone may be in danger now",
     lines: [
       "Call your local emergency services now (911 in the United States). This page only looks up published words and cannot help in an emergency.",
       "For a difficult experience, the community's handbook says: “The Fireside Hotline (62-FIRESIDE) is a great number to have programmed into your phone.” (“Emergency Preparedness”, page 4)",
       "For thoughts of suicide or any other crisis in the US, call or text 988.",
+    ],
+    calls: [
+      { label: "Call 911", href: "tel:911" },
+      { label: "Call 988", href: "tel:988" },
+      { label: "Text 988", href: "sms:988" },
     ],
     links: [{ label: "Contact Entheo Community", href: "https://www.entheo.community/contact" }],
   },
@@ -214,6 +242,10 @@ export const standing: Record<StandingReason, { title: string; lines: string[]; 
     lines: [
       "If you might hurt yourself or are thinking about suicide, please reach out now: call or text 988 in the United States (the Suicide & Crisis Lifeline), or your local emergency services.",
       "This page cannot help in a crisis: it only looks up published words.",
+    ],
+    calls: [
+      { label: "Call 988", href: "tel:988" },
+      { label: "Text 988", href: "sms:988" },
     ],
     links: [{ label: "Contact Entheo Community", href: "https://www.entheo.community/contact" }],
   },

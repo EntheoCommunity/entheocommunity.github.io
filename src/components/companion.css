@@ -136,9 +136,6 @@
     padding: 0.3rem 0.3rem 0.3rem 0.8rem;
     border-radius: 0.9rem;
   }
-  .lexi-panel .ask-glass {
-    display: none;
-  }
   .lexi-panel .ask-field input {
     padding: 0.5rem 0.2rem;
     font-size: 1.0625rem;
@@ -159,9 +156,8 @@
   }
   .lexi-panel .ask-examples,
   .lexi-panel .ask-results,
-  .lexi-panel .ask-wait,
+  .lexi-panel .ask-turn,
   .lexi-panel .ask-standing,
-  .lexi-panel .ask-cannot,
   .lexi-panel .ask .ask-answer {
     margin-top: 1.1rem;
   }
@@ -171,7 +167,7 @@
   .lexi-panel .ask h2 {
     font-size: 1.0625rem;
   }
-  .lexi-panel .ask-words h2 {
+  .lexi-panel .ask-turn > h2 {
     font-size: 1.25rem;
   }
   .lexi-panel .ask-examples ul {
@@ -194,6 +190,18 @@
   }
   .lexi-panel .ask-wait {
     font-size: 1rem;
+  }
+  .lexi-panel .ask-wait .bud {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  .lexi-panel .leaf {
+    padding: 0.7rem 0.8rem 0.65rem 2.9rem;
+    font-size: 0.9375rem;
+  }
+  .lexi-panel .leaf-ribbon {
+    left: 0.75rem;
+    width: 1.4rem;
   }
 
   /* ------------------------------------------------ on a phone: a drawer from the foot of the screen */

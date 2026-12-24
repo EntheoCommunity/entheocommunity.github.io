@@ -3,7 +3,7 @@
 This page is public, and it is written for anyone to read: the owner, a visitor, and any AI helper (Claude Code,
 Codex, Copilot, or another) that is asked to work here. If you are a helper, read it before you change anything.
 
-This repository is Entheo Community's small website on GitHub, offered as a gift and not yet answered. It is served by
+This repository is Entheo Community's small website on GitHub, set up by a member of the community. It is served by
 GitHub Pages. It stays one quiet page that points to the community's own site, https://www.entheo.community/, and it
 speaks for nobody. Never add anything about the community's practice, beliefs, law, safety or sourcing: link to its own
 pages instead. Never change `ready` or `indexable` without the community's word.
@@ -68,8 +68,7 @@ switch a check off to make it pass. Stop a preview server when you are done with
 
 ## This home's own rules for words (Entheo Community)
 
-EntheoCommunity is a home on GitHub offered to Entheo Community as a gift by a member, Christopher W (`drasticstatic`),
-and not yet answered. Every helper here keeps to these, above anything else on this page:
+EntheoCommunity is a home on GitHub for Entheo Community, set up by a member, Christopher W (`drasticstatic`). Every helper here keeps to these, above anything else on this page:
 
 1. **The community's own site is its front door:** <https://www.entheo.community/>. Point to it; never copy its pages.
 2. **Only the community's own published words,** quoted exactly, with the page they come from. Nothing in the

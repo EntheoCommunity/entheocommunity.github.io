@@ -11,6 +11,8 @@
  * and fill in `source` with the page's address and the day you read it.
  */
 
+import { READ } from "./read.ts";
+
 export interface FaqSource {
   /** The page's name, as a reader would say it. */
   label: string;
@@ -43,7 +45,6 @@ export interface FaqCategory {
   items: FaqItem[];
 }
 
-const READ = "2026-12-17";
 const HOME = { label: "Entheo Community's home page", href: "https://www.entheo.community/", read: READ };
 const FOUNDED = { label: "Why was Entheo Community founded?", href: "https://www.entheo.community/about/faqs/why-we-were-founded", read: READ };
 const TERMS = { label: "Why do you call Entheo Community a church?", href: "https://www.entheo.community/about/faqs/terminology", read: READ };
@@ -131,7 +132,7 @@ export const faqData: FaqCategory[] = [
         id: "ask",
         question: "What is the Ask page?",
         answer:
-          "One box that searches and asks. As a visitor types, it searches this site: its questions, the handbook's deeper dives and its pages. When a visitor presses Ask, L.E.X.I., the helper (a working name, the community's to change), answers from Entheo Community's own published words: a language model writes the answer from those words alone and names the pages it used. It is not a person. When it finds nothing it says so, and when it cannot answer, the search still works. On every other page L.E.X.I. rests in the corner and opens the same box.",
+          "One box that searches and asks. As a visitor types, it searches this site: its questions, the handbook's deeper dives and its pages. The first questions on the page have answers kept there, in the community's own quoted words. For any other question L.E.X.I., the helper (a working name, the community's to change), answers from Entheo Community's own published words: a language model writes the answer from those words alone and names the pages it used. It is not a person. When it finds nothing it says so, and when it cannot answer, the page shows what its own copy of those words holds. On every other page L.E.X.I. rests in the corner and opens the same box.",
         more: { label: "Ask L.E.X.I.", href: "/ask/" },
       },
       {
