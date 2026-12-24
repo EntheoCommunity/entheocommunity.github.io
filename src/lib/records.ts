@@ -8,6 +8,7 @@ import { faqData, faqIntro } from "../data/faq.ts";
 import { handbookData, handbookIntro, handbookSource } from "../data/handbook.ts";
 import { site } from "../data/site.ts";
 import { askText } from "../data/ask.ts";
+import { give } from "../data/give.ts";
 
 export type Room = "home" | "questions" | "handbook" | "ask" | "calendar";
 
@@ -66,6 +67,7 @@ function build(): SearchRecord[] {
     ["handbook", "/handbook/", handbookIntro.title, handbookIntro.lead],
     ["ask", "/ask/", askText.title, askText.record],
     ["home", "/replay/", "Play it again", askText.replayRecord],
+    ["home", give.path, give.title, give.ways.length ? give.lead : give.kept],
   ];
   if (site.calendarUrl) rooms.push(["calendar", site.calendarUrl, "The calendar", askText.calendarRecord]);
   for (const [room, url, title, text] of rooms)

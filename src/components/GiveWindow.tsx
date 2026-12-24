@@ -1,18 +1,28 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import type { MouseEvent } from "react";
-import { ExternalLink, X } from "lucide-react";
-import { give, plainAddress } from "@/data/give";
+import { X } from "lucide-react";
+import GiveWays from "@/components/GiveWays";
+import { give } from "@/data/give";
 
 /**
- * The Donate button at the foot of every page, and the window it opens. The window is the browser's own modal dialog:
- * the keyboard goes into it and comes back to the button, the page behind it cannot be reached, and Escape closes it. So
- * does a press outside it. It lists what src/data/give.ts lists, and nothing else. It takes nothing and sends nothing.
+ * The Donate link at the foot of every page, and the window it opens. It is a link first: without JavaScript, or with Cmd,
+ * Ctrl, Shift or Alt held, it goes to the page (give.path), which shows the same thing. The window is the browser's own
+ * modal dialog: the keyboard goes into it and comes back to the link, the page behind it cannot be reached, and Escape
+ * closes it. So does a press outside it. It takes nothing and sends nothing.
  */
 export default function GiveWindow() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const kept = give.ways.length === 0;
+
+  const open = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!dialog.current?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    /* Safari does not focus a link on a press, and focus comes back to whatever had it. */
+    event.currentTarget.focus({ preventScroll: true });
+    dialog.current.showModal();
+  };
 
   /* The card fills the dialog edge to edge, so a press whose target is the dialog itself landed outside the card. */
   const outside = (event: MouseEvent<HTMLDialogElement>) => {
@@ -21,9 +31,9 @@ export default function GiveWindow() {
 
   return (
     <>
-      <button type="button" className="give-open" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      <Link href={give.path} prefetch={false} aria-haspopup="dialog" onClick={open}>
         {give.button}
-      </button>
+      </Link>
       <dialog ref={dialog} className="give" aria-labelledby="give-title" onClick={outside}>
         <div className="give-card">
           <div className="give-head">
@@ -33,26 +43,7 @@ export default function GiveWindow() {
               {give.close}
             </button>
           </div>
-          <p>{kept ? give.kept : give.lead}</p>
-          {kept ? null : (
-            <ul className="give-ways">
-              {give.ways.map((way) => (
-                <li key={way.href}>
-                  <h3>{way.name}</h3>
-                  {way.quote ? <blockquote>“{way.quote}”</blockquote> : null}
-                  <p className="give-small">
-                    {way.where} Read {way.read}.
-                  </p>
-                  <a href={way.href} rel="noopener noreferrer" className="give-link">
-                    {way.open}
-                    <ExternalLink aria-hidden="true" />
-                  </a>
-                  <p className="give-small give-address">{plainAddress(way.href)}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="give-foot">{give.foot}</p>
+          <GiveWays heading="h3" />
         </div>
       </dialog>
     </>
