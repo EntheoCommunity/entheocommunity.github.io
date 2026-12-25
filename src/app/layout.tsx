@@ -1,10 +1,18 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Cairo, Nunito } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
+import FootBar from "@/components/FootBar";
 import SiteFooter from "@/components/SiteFooter";
 import Companion from "@/components/Companion";
+import { remembers } from "@/data/remembers";
 import { site } from "@/data/site";
+/* The cookie, up and down, and the bar at the foot: copied unchanged from my-template patterns/the-cookie and
+   patterns/up-and-down. Their colours are set at the end of globals.css. */
+import "../styles/cookie.css";
+import "../styles/nav.css";
+import "../styles/bar.css";
 import "./globals.css";
 
 /* Both typefaces are the community's own site's: Cairo for display, Nunito for
@@ -73,6 +81,10 @@ const tone = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang={site.language} className={`${display.variable} ${text.variable} antialiased`} style={tone}>
+      <head>
+        {/* The cookie in the corner: what this site keeps on a device, from src/data/remembers.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: `window.REMEMBERS=${JSON.stringify(remembers)};` }} />
+      </head>
       <body className="relative flex min-h-svh flex-col bg-ground text-ink">
         <a
           href="#main"
@@ -91,6 +103,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </main>
         <SiteFooter />
         <Companion />
+        <FootBar />
+        <Script src="/nav/nav.js" strategy="afterInteractive" data-into=".foot-bar" data-line=".site-header" />
+        <Script src="/cookie/cookie.js" strategy="afterInteractive" />
       </body>
     </html>
   );

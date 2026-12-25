@@ -873,3 +873,33 @@ html:has(dialog.lightbox[open]) {
   max-width: none;
   padding: 0 0 3rem;
 }
+
+/*
+ * The cookie, up and down, and the bar at the foot (src/styles/cookie.css, nav.css and bar.css): drawn from this
+ * page's own ground, ink and type. L.E.X.I. rests above the bar.
+ */
+:root {
+  --cookie-dough: var(--surface);
+  --cookie-edge: var(--accent);
+  --cookie-chip: var(--accent-ink);
+  --cookie-line: 1.4;
+  --cookie-plate: color-mix(in oklab, var(--ground) 80%, transparent);
+  --cookie-bg: var(--ground);
+  --cookie-ink: var(--ink);
+  --cookie-muted: var(--ink-soft);
+  --cookie-rule: var(--rule);
+  --cookie-accent: var(--accent-ink);
+  --cookie-on-accent: var(--ground);
+  --cookie-focus: var(--accent-ink);
+  --cookie-font: var(--font-sans);
+  --cookie-radius: 12px;
+  --cookie-backdrop: color-mix(in oklab, var(--night) 55%, transparent);
+}
+
+:root {
+  --lexi-lift: var(--nav-foot);
+}
+
+.cookie-title {
+  font-family: var(--font-display);
+}

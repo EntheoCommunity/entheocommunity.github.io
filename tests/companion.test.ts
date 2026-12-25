@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { lexiName } from "../src/data/ask.ts";
-import { keep, KEY, opensByItself, recall, shelfIn, smallAs, stepsAside } from "../src/lib/companion.ts";
+import { ANSWER, keep, KEY, opensByItself, recall, shelfIn, smallAs, stepsAside } from "../src/lib/companion.ts";
 
 test("one thing is remembered, under one name, and it is only ever open or closed", () => {
   const kept = new Map<string, string>();
@@ -31,6 +31,18 @@ test("a browser that sends the Global Privacy Control signal has nothing kept or
   keep(asks, "closed");
   assert.equal(kept.get(KEY), "open");
   assert.equal(recall(() => shelfIn({ localStorage, navigator: {} })), "open");
+});
+
+test("a visitor who has asked this site not to remember has nothing more kept or read", () => {
+  const kept = new Map<string, string>([[ANSWER, "no"]]);
+  const localStorage = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
+  const asked = () => shelfIn({ localStorage, navigator: {} });
+  keep(asked, "open");
+  assert.deepEqual([...kept], [[ANSWER, "no"]]);
+  assert.equal(recall(asked), "closed");
+  kept.delete(ANSWER);
+  keep(asked, "open");
+  assert.equal(recall(asked), "open");
 });
 
 test("it comes back open only where it was left open and there is room beside the page", () => {
