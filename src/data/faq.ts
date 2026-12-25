@@ -126,7 +126,7 @@ export const faqData: FaqCategory[] = [
         id: "remembers",
         question: "What does this site remember?",
         answer:
-          "One small thing, on your own device: whether you left L.E.X.I., the helper in the corner, open. Clearing this site's data in your browser removes it. The site keeps no record of who visits or what they read. The search runs in the browser, on the Ask page and in the corner alike, and a conversation lives only in the open tab and is gone when the tab closes. When L.E.X.I. is connected to its helper service, the page says so: a question goes there only when a visitor presses Ask, with up to three earlier questions from the same tab, and nothing else does. The page lists what that service does with it.",
+          "One small thing, on your own device: whether you left L.E.X.I., the helper in the corner, open. The cookie at the foot of every page, which is a drawing, shows it, and has a button that asks this site not to remember: then only that answer is kept. Clearing this site's data in your browser removes either. The site keeps no record of who visits or what they read. The search runs in the browser, on the Ask page and in the corner alike, and a conversation lives only in the open tab and is gone when the tab closes. When L.E.X.I. is connected to its helper service, the page says so: a question goes there only when a visitor presses Ask, with up to three earlier questions from the same tab, and nothing else does. The page lists what that service does with it.",
       },
       {
         id: "ask",

@@ -3,16 +3,19 @@
  * companion comes back on the next page, and what it shows while it is small.
  */
 
-/** The one thing this site keeps on a device: whether L.E.X.I. was left open. */
+/** The one thing this site keeps on a device: whether L.E.X.I. was left open. A visitor who asks the site not to remember
+    (the cookie at the foot of every page) has it cleared, and then only that answer is kept. */
 export const KEY = "lexi";
+export const ANSWER = "lexi-remember";
 export type Kept = "open" | "closed";
 
 type Shelf = Pick<Storage, "getItem" | "setItem">;
 
 /** Where it is kept. Nowhere when the browser sends the Global Privacy Control signal: this home's calendar and record say
-    they keep nothing then, and L.E.X.I. rests in their corners too. */
+    they keep nothing then, and L.E.X.I. rests in their corners too. Nowhere, either, once the visitor has asked. */
 export function shelfIn(w: { localStorage: Shelf; navigator: object }): Shelf {
   if ((w.navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl === true) throw new Error("asked to keep nothing");
+  if (w.localStorage.getItem(ANSWER) === "no") throw new Error("asked to keep nothing");
   return w.localStorage;
 }
 

@@ -84,6 +84,8 @@ export interface Site {
   };
   notFound: { title: string; line: string; back: string };
   footer: string;
+  /** The bar that stays at the foot of the window. */
+  bar: { label: string; links: { label: string; href: string }[] };
   ui: {
     skip: string;
     menu: string;
@@ -206,6 +208,18 @@ export const site: Site = {
       line: "{name}, a member of Entheo Community, set up this corner of GitHub and looks after it. Nothing here speaks for the community, and the community decides what stays.",
       by: { name: "Christopher W", href: "https://github.com/drasticstatic" },
     },
+  },
+
+  /* The bar that stays at the foot of the window: its name for a screen reader, and its few links. */
+  bar: {
+    label: "Always at hand",
+    links: [
+      { label: "Front page", href: "/" },
+      { label: "Donate", href: "/donate/" },
+      { label: "AstroLog", href: "https://entheocommunity.github.io/changelog-astro-public/" },
+      { label: "Map", href: "https://entheocommunity.github.io/changelog-astro-public/map/" },
+      { label: "On GitHub", href: "https://github.com/EntheoCommunity" },
+    ],
   },
 
   /* The page shown for an address that does not exist. */
